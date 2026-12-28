@@ -10,8 +10,6 @@ interface QuizBlockProps {
   onSolved?: () => void
 }
 
-const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
-
 export function QuizBlock({ quiz, alreadySolved = false, onSolved }: QuizBlockProps) {
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null)
   const [hasSolvedThisSession, setHasSolvedThisSession] = useState(false)
@@ -34,23 +32,14 @@ export function QuizBlock({ quiz, alreadySolved = false, onSolved }: QuizBlockPr
 
   return (
     <section className="quiz-card" aria-label="Quick check quiz">
-      <div className="quiz-header">
-        <span className="quiz-eyebrow">Quick check</span>
-        {isSolved && (
-          <span className="status-pill status-pill--good">
-            <span aria-hidden="true">✓</span> Answered
-          </span>
-        )}
-      </div>
-
       <div className="quiz-question">
         <RichText text={quiz.question} />
+        {isSolved && selectedIdx === null && <span className="quiz-answered">Answered before</span>}
       </div>
 
       <div className="quiz-options" role="group" aria-label="Answer choices">
         {quiz.options.map((opt, idx) => {
           const isPicked = selectedIdx === idx
-          const letter = OPTION_LETTERS[idx] ?? String(idx + 1)
           let stateClass = ''
           if (isPicked) {
             stateClass = opt.correct ? ' quiz-option--correct' : ' quiz-option--wrong'
@@ -64,9 +53,6 @@ export function QuizBlock({ quiz, alreadySolved = false, onSolved }: QuizBlockPr
               aria-pressed={isPicked}
               onClick={() => choose(idx)}
             >
-              <span className="quiz-option-letter" aria-hidden="true">
-                {letter}
-              </span>
               <span className="quiz-option-text">
                 <RichText text={opt.text} />
               </span>

@@ -24,7 +24,6 @@ interface LessonPageProps {
   totalLessons: number
   /** 1-based problem from the URL, or undefined for the lesson itself. */
   problem?: number
-  prevLesson?: Lesson
   nextLesson?: Lesson
   progress: ProgressState
   homeLink: string
@@ -60,7 +59,6 @@ export function LessonPage({
   lessonIndex,
   totalLessons,
   problem,
-  prevLesson,
   nextLesson,
   progress,
   homeLink,
@@ -112,7 +110,7 @@ export function LessonPage({
   const runLabel = phase === 'loading-python' ? 'Loading' : phase === 'running' ? 'Running' : 'Run'
 
   const runCode = async () => {
-    if (busy || !exercise) return
+    if (busy || !exercise || !showProblem) return
     setRunningKey(exKey)
     setConsoleTab('result')
     setMobileView('tests')
@@ -196,23 +194,13 @@ export function LessonPage({
         left={
           <nav className="lesson-nav" aria-label="Lessons">
             <a href={homeLink} className="bar-link">
-              <Icon name="list" /> <span className="bar-link-text">Problem list</span>
+              <Icon name="left" /> All lessons
             </a>
-            {prevLesson && (
-              <a href={lessonLinkFn(prevLesson.id)} className="bar-link" aria-label={`Previous lesson: ${prevLesson.title}`} title={prevLesson.title}>
-                <Icon name="left" />
-              </a>
-            )}
-            {nextLesson && (
-              <a href={lessonLinkFn(nextLesson.id)} className="bar-link" aria-label={`Next lesson: ${nextLesson.title}`} title={nextLesson.title}>
-                <Icon name="right" />
-              </a>
-            )}
           </nav>
         }
         center={
           <>
-            {exercise && (
+            {exercise && showProblem && (
               <>
                 {busy && (
                   <button type="button" className="run-btn run-btn--stop" onClick={stop}>
@@ -247,8 +235,8 @@ export function LessonPage({
         ref={workspaceRef}
         id="main-content"
         tabIndex={-1}
-        className="workspace"
-        data-view={mobileView}
+        className={showProblem ? 'workspace' : 'workspace workspace--reading'}
+        data-view={showProblem ? mobileView : 'read'}
         onKeyDown={(e) => {
           if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.defaultPrevented) {
             e.preventDefault()
@@ -348,7 +336,7 @@ export function LessonPage({
             </section>
           </div>
 
-          <Splitter direction="columns" label="Resize code and lesson panels" split={columns} />
+          {showProblem && <Splitter direction="columns" label="Resize code and lesson panels" split={columns} />}
 
           <div className="read-column" ref={readColumnRef}>
             <section
@@ -373,7 +361,7 @@ export function LessonPage({
                     Problem {i + 1}
                   </a>
                 ))}
-                {askPlace === 'tabs' && (
+                {askPlace === 'tabs' && (showAsk || smallScreen) && (
                   <button
                     type="button"
                     className="pane-tab ask-handle"
@@ -394,7 +382,7 @@ export function LessonPage({
                   lesson={lesson}
                   completed={progress.completedLessons.includes(lesson.id)}
                   solvedQuizzes={progress.solvedQuizzes[lesson.id] ?? []}
-                  firstProblemHref={lessonLinkFn(lesson.id, 1)}
+                  problemHref={(i) => lessonLinkFn(lesson.id, i + 1)}
                   nextLesson={nextLesson && { title: nextLesson.title, href: lessonLinkFn(nextLesson.id) }}
                   onToggleComplete={() => onToggleComplete(lesson.id, !progress.completedLessons.includes(lesson.id))}
                   onQuizSolved={(i) => onQuizSolved(lesson.id, i)}
@@ -427,13 +415,13 @@ export function LessonPage({
         {drag && <DropPreview drag={drag} />}
       </main>
 
-      <nav className="mobile-views" aria-label="Panels">
+      {showProblem && <nav className="mobile-views" aria-label="Panels">
         {MOBILE_VIEWS.map(({ view, label, icon }) => (
           <button key={view} type="button" aria-pressed={mobileView === view} onClick={() => setMobileView(view)}>
             <Icon name={icon} /> {label}
           </button>
         ))}
-      </nav>
+      </nav>}
     </>
   )
 }

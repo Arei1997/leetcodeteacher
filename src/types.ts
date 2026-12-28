@@ -84,6 +84,31 @@ export interface Exercise {
   tests: { args: Json[]; expected: Json }[]
 }
 
+/** One tap screen. `answer` is the index of the right box, option or code line. */
+export type TapStep = {
+  /** One short instruction. */
+  ask: string
+  answer: number
+  yes: string
+  /** Nudge after a wrong tap. */
+  no: string
+  /** Shown for "I'm lost". */
+  help: string
+} & (
+  | { kind: 'boxes'; values: number[]; numbered?: boolean }
+  /** Boxes start closed and open left to right. */
+  | { kind: 'search'; values: number[] }
+  | { kind: 'choice'; options: string[]; values?: number[]; mark?: number }
+  | { kind: 'line' }
+)
+
+export interface TapPart {
+  title: string
+  /** Code shown by `line` steps. */
+  code: string
+  steps: TapStep[]
+}
+
 export interface Lesson {
   /** kebab-case, stable: used in URLs and saved progress. */
   id: string
@@ -94,6 +119,8 @@ export interface Lesson {
   analogy: string
   /** How to recognise a problem that wants this pattern. */
   clues: string[]
+  /** A tap-through version, one part per exercise. Shown first when present. */
+  taps?: TapPart[]
   blocks: Block[]
   exercises: Exercise[]
 }

@@ -52,19 +52,9 @@
   gap: 0.5rem;
 }
 
-.visual-eyebrow,
-.quiz-eyebrow {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--accent);
-}
-
 .visual-title {
-  margin: 0.15rem 0 0;
-  font-size: 1.12rem;
+  margin: 0.5rem 0 0;
+  font-size: 1.25rem;
 }
 
 .visual-header-end {
@@ -74,43 +64,18 @@
 }
 
 .visual-step-counter {
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--ink-secondary);
-  background: var(--surface-subtle);
-  padding: 0.25rem 0.65rem;
-  border-radius: 999px;
-  border: 1px solid var(--border);
+  color: var(--ink-muted);
+  font-size: 1rem;
   white-space: nowrap;
 }
 
 .visual-caption {
   display: flex;
-  align-items: flex-start;
-  gap: 0.7rem;
-  padding: 0.8rem 0.95rem;
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-}
-
-.visual-caption-badge {
-  flex-shrink: 0;
-  width: 1.6rem;
-  height: 1.6rem;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-size: 0.82rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 0.1rem;
 }
 
 .visual-caption-text {
-  font-size: 0.96rem;
+  max-width: 56ch;
+  font-size: 1.125rem;
   line-height: 1.55;
   min-width: 0;
 }
@@ -265,51 +230,6 @@
   width: 100%;
   accent-color: var(--accent);
   cursor: pointer;
-}
-
-.visual-speed {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.visual-speed-label {
-  font-size: 0.8rem;
-  color: var(--ink-muted);
-  font-weight: 600;
-}
-
-.speed-pills {
-  display: inline-flex;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  background: var(--surface-subtle);
-}
-
-.speed-pill {
-  border: 0;
-  background: transparent;
-  padding: 0.24rem 0.5rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--ink-secondary);
-  cursor: pointer;
-}
-
-.speed-pill:hover {
-  color: var(--ink);
-}
-
-.speed-pill--active {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-
-.visual-kbd-hint {
-  margin: 0;
-  font-size: 0.8rem;
-  color: var(--ink-muted);
 }
 
 .tone-legend {

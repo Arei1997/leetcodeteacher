@@ -107,7 +107,6 @@ export function App() {
             problem={route.kind === 'home' ? undefined : route.problem}
             lessonIndex={activeLessonIndex}
             totalLessons={activeLessons.length}
-            prevLesson={activeLessonIndex > 0 ? activeLessons[activeLessonIndex - 1] : undefined}
             nextLesson={
               activeLessonIndex < activeLessons.length - 1
                 ? activeLessons[activeLessonIndex + 1]
@@ -138,7 +137,7 @@ export function App() {
               or not be published yet.
             </p>
             <a href={linkForHome} className="btn btn--primary">
-              Back to the problem list
+              Back to all lessons
             </a>
           </main>
           </>

@@ -1,27 +1,32 @@
-/* Code-editor greys with a green run colour and orange markers, light and dark. */
+/* Navy and white. Yellow (--action) only ever marks the next thing to do; green only means done or right. */
 :root {
   color-scheme: light dark;
 
   /* Surfaces */
-  --bg: #f0f0f0;
+  --bg: #f3f5fb;
   --surface: #ffffff;
-  --surface-subtle: #f5f5f5;
-  --surface-code: #fafafa;
-  --border: #e2e2e2;
-  --border-strong: #b8b8b8;
+  --surface-subtle: #e7ecf8;
+  --surface-code: #f8faff;
+  --border: #d3daea;
+  --border-strong: #7886ab;
 
   /* Typography */
-  --ink: #262626;
-  --ink-secondary: #4a4a4a;
-  --ink-muted: #666666;
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --ink: #16213f;
+  --ink-secondary: #3a4668;
+  --ink-muted: #536082;
+  --font-sans: 'Atkinson Hyperlegible Next Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
   --font-mono: 'JetBrains Mono Variable', Menlo, Consolas, monospace;
 
-  /* Brand accent: calm botanical forest teal (WCAG AA+ with white text) */
-  --accent: #15803d;
-  --accent-hover: #116932;
-  --accent-soft: #e8f7ed;
-  --accent-border: #94d3aa;
+  /* The next thing to do */
+  --action: #ffd23f;
+  --action-hover: #ffc107;
+  --action-ink: #16213f;
+
+  /* Links and selection */
+  --accent: #2447b5;
+  --accent-hover: #19358c;
+  --accent-soft: #e5ebfd;
+  --accent-border: #a9bbf0;
   --accent-ink: #ffffff;
 
   /* Warm pointer/highlight accent */
@@ -80,22 +85,22 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f0f0f;
-    --surface: #262626;
-    --surface-subtle: #333333;
-    --surface-code: #1e1e1e;
-    --border: #3d3d3d;
-    --border-strong: #5c5c5c;
+    --bg: #16203d;
+    --surface: #1f2b4e;
+    --surface-subtle: #2a3862;
+    --surface-code: #1a2546;
+    --border: #3b4a77;
+    --border-strong: #8493c2;
 
-    --ink: #eff1f6;
-    --ink-secondary: #c5c8d0;
-    --ink-muted: #a3a6ae;
+    --ink: #f2f5ff;
+    --ink-secondary: #cdd6f0;
+    --ink-muted: #aab6da;
 
-    --accent: #2cbb5d;
-    --accent-hover: #4cc575;
-    --accent-soft: #1f3527;
-    --accent-border: #2f6b45;
-    --accent-ink: #06170c;
+    --accent: #a9c0ff;
+    --accent-hover: #c8d7ff;
+    --accent-soft: #2a3a6c;
+    --accent-border: #5a70ad;
+    --accent-ink: #16203d;
 
     --pointer-bg: #3b2a0c;
     --pointer-border: #ffa116;

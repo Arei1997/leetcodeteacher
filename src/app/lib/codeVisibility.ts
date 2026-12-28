@@ -5,9 +5,9 @@ const listeners = new Set<() => void>()
 
 function load(): boolean {
   try {
-    return localStorage.getItem(KEY) !== 'hidden'
+    return localStorage.getItem(KEY) === 'shown'
   } catch {
-    return true
+    return false
   }
 }
 
