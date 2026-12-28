@@ -15,6 +15,10 @@ npm run dev
 
 Then open the address it prints. The first time you run code, the app downloads Python for the browser, so you need to be online. Progress is saved in your browser.
 
+## Reading less, tapping more
+
+The arrays lesson is a set of tap screens: one short instruction, one thing to tap. Other lessons show one part at a time. The app remembers your place in both. To give another lesson tap screens, add `taps` to it, as in `src/content/arrays-taps.ts`.
+
 ## Asking Claude
 
 **Ask Claude** in a lesson answers questions about the lesson, your code and your last test result.

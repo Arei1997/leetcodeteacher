@@ -5,6 +5,7 @@
 }
 
 html {
+  scrollbar-color: var(--border-strong) transparent;
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
 }
@@ -16,6 +17,8 @@ body {
   font-family: var(--font-sans);
   line-height: 1.65;
   overflow-x: clip;
+  /* Show >= as the two keys you type, not as one joined symbol. */
+  font-variant-ligatures: none;
 }
 
 a {
@@ -113,8 +116,9 @@ select {
 }
 
 .btn--lg {
-  padding: 0.72rem 1.25rem;
-  font-size: 1rem;
+  min-height: 48px;
+  padding: 0.72rem 1.5rem;
+  font-size: 1.125rem;
 }
 
 .btn--sm {
@@ -128,15 +132,15 @@ select {
 }
 
 .btn--primary {
-  background: var(--accent);
-  color: var(--accent-ink);
-  border-color: var(--accent);
+  background: var(--action);
+  color: var(--action-ink);
+  border-color: var(--action);
 }
 
 .btn--primary:hover:not(:disabled) {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
-  color: var(--accent-ink);
+  background: var(--action-hover);
+  border-color: var(--action-hover);
+  color: var(--action-ink);
 }
 
 .btn--secondary {
@@ -158,6 +162,33 @@ select {
 .btn--ghost:hover:not(:disabled) {
   background: var(--surface-subtle);
   color: var(--ink);
+}
+
+.quiet-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.6rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink-secondary);
+  font-size: 1rem;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.quiet-btn:hover:not(:disabled) {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+.quiet-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 .btn--danger {

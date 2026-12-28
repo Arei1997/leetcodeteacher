@@ -4,7 +4,6 @@ import { computeVisualMetrics, panelMetricKey } from '../lib/visualMetrics'
 import { useCodeVisible } from '../lib/codeVisibility'
 import { highlightPython } from '../lib/highlight'
 import { CodeTokens } from './CodeTokens'
-import { Icon } from './Icon'
 import { RichText } from './RichText'
 import { TONE_INFO } from './ToneBadge'
 import { PanelView } from './panels/PanelView'
@@ -13,8 +12,8 @@ interface VisualPlayerProps {
   visual: Visual
 }
 
-const SPEEDS = [0.5, 1, 1.5, 2] as const
-type Speed = (typeof SPEEDS)[number]
+/** Long enough to read a caption while it plays. */
+const STEP_MS = 3500
 
 function collectUsedTones(frames: readonly Frame[]): Tone[] {
   const found = new Set<Tone>()
@@ -48,7 +47,6 @@ export function VisualPlayer({ visual }: VisualPlayerProps) {
 
   const [step, setStep] = useState(0)
   const [playing, setPlaying] = useState(false)
-  const [speed, setSpeed] = useState<Speed>(1)
 
   // Reset if the visual itself changes (e.g. navigating between lessons)
   useEffect(() => {
@@ -90,7 +88,6 @@ export function VisualPlayer({ visual }: VisualPlayerProps) {
   // Playback timer
   useEffect(() => {
     if (!playing || total <= 1) return
-    const delayMs = Math.round(1800 / speed)
     const id = window.setTimeout(() => {
       setStep((curr) => {
         if (curr >= total - 1) {
@@ -103,9 +100,9 @@ export function VisualPlayer({ visual }: VisualPlayerProps) {
         }
         return next
       })
-    }, delayMs)
+    }, STEP_MS)
     return () => window.clearTimeout(id)
-  }, [playing, safeStep, speed, total])
+  }, [playing, safeStep, total])
 
   const goPrev = () => {
     setPlaying(false)
@@ -189,18 +186,16 @@ export function VisualPlayer({ visual }: VisualPlayerProps) {
     >
       <div className="visual-header">
         <div className="visual-title-group">
-          <span className="visual-eyebrow">Step-by-step walkthrough</span>
           <h3 className="visual-title">{visual.title}</h3>
         </div>
         <div className="visual-header-end">
           <button
             type="button"
-            className="btn btn--secondary btn--sm"
+            className="quiet-btn"
             aria-expanded={codeVisible}
             aria-controls={codeId}
             onClick={() => setCodeVisible(!codeVisible)}
           >
-            <Icon name={codeVisible ? 'eyeOff' : 'eye'} size={15} />
             {codeVisible ? 'Hide code' : 'Show code'}
           </button>
           <span className="visual-step-counter" aria-live="off">
@@ -211,9 +206,6 @@ export function VisualPlayer({ visual }: VisualPlayerProps) {
 
       {/* Caption synced with current frame */}
       <div className="visual-caption">
-        <span className="visual-caption-badge" aria-hidden="true">
-          {safeStep + 1}
-        </span>
         <div className="visual-layers">
           {captionSizers}
           <div className="visual-caption-text" aria-live="polite">
@@ -302,49 +294,17 @@ export function VisualPlayer({ visual }: VisualPlayerProps) {
         </div>
       </div>
 
-      {/* Transport controls + scrubber + speed */}
+      {/* Transport controls + scrubber */}
       <div className="visual-controls">
         <div className="visual-buttons">
-          <button
-            type="button"
-            className="btn btn--ghost btn--sm"
-            onClick={restart}
-            disabled={safeStep === 0 && !playing}
-            aria-label="Restart walkthrough"
-            title="Restart (Home)"
-          >
-            <Icon name="reset" size={15} /> Restart
+          <button type="button" className="btn btn--primary" onClick={goNext} disabled={safeStep >= total - 1} title="Next step (→)">
+            Next step
           </button>
-          <button
-            type="button"
-            className="btn btn--secondary btn--sm"
-            onClick={goPrev}
-            disabled={safeStep === 0}
-            aria-label="Previous step"
-            title="Previous step (←)"
-          >
-            <Icon name="left" size={15} /> Prev
+          <button type="button" className="btn btn--secondary" onClick={goPrev} disabled={safeStep === 0} title="Previous step (←)">
+            Back a step
           </button>
-          <button
-            type="button"
-            className="btn btn--primary btn--sm"
-            onClick={togglePlay}
-            disabled={total <= 1}
-            aria-label={playing ? 'Pause walkthrough' : 'Play walkthrough'}
-            title={playing ? 'Pause (Space)' : 'Play (Space)'}
-          >
-            <Icon name={playing ? 'pause' : 'play'} size={15} />
-            {playing ? 'Pause' : safeStep >= total - 1 ? 'Replay' : 'Play'}
-          </button>
-          <button
-            type="button"
-            className="btn btn--secondary btn--sm"
-            onClick={goNext}
-            disabled={safeStep >= total - 1}
-            aria-label="Next step"
-            title="Next step (→)"
-          >
-            Next <Icon name="right" size={15} />
+          <button type="button" className="quiet-btn" onClick={togglePlay} disabled={total <= 1} title={playing ? 'Pause (Space)' : 'Play (Space)'}>
+            {playing ? 'Pause' : safeStep >= total - 1 ? 'Play again' : 'Play it for me'}
           </button>
         </div>
 
@@ -367,25 +327,8 @@ export function VisualPlayer({ visual }: VisualPlayerProps) {
           />
         </div>
 
-        <div className="visual-speed" role="group" aria-label="Playback speed">
-          <span className="visual-speed-label">Speed</span>
-          <div className="speed-pills">
-            {SPEEDS.map((s) => (
-              <button
-                key={s}
-                type="button"
-                className={`speed-pill${speed === s ? ' speed-pill--active' : ''}`}
-                aria-pressed={speed === s}
-                onClick={() => setSpeed(s)}
-              >
-                {s}x
-              </button>
-            ))}
-          </div>
-        </div>
       </div>
 
-      <p className="visual-kbd-hint">Click the diagram, then use the left and right arrow keys to step.</p>
     </section>
   )
 }

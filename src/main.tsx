@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css'
 import '@fontsource-variable/jetbrains-mono/wght.css'
 import './app/styles/tokens.css'
 import './app/styles/base.css'

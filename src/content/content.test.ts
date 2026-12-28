@@ -227,6 +227,24 @@ describe.each(lessons)('$id', lesson => {
     }
   })
 
+  it('keeps tap screens short and answerable', () => {
+    if (!lesson.taps) return
+    expect(lesson.taps).toHaveLength(lesson.exercises.length)
+    for (const part of lesson.taps) {
+      for (const step of part.steps) {
+        const targets =
+          step.kind === 'line' ? part.code.split('\n') : step.kind === 'choice' ? step.options : step.values
+        checkIndex(step.answer, targets.length)
+        expect(step.ask.length).toBeLessThanOrEqual(80)
+        for (const reply of [step.yes, step.help]) {
+          expect(reply.trim()).toBeTruthy()
+          expect(reply.length).toBeLessThanOrEqual(80)
+        }
+        if (step.kind !== 'search') expect(step.no.trim()).toBeTruthy()
+      }
+    }
+  })
+
   it('keeps frame highlights and panel references within bounds', () => {
     expect(visuals.length).toBeGreaterThanOrEqual(2)
     for (const { code, frames } of visuals) {

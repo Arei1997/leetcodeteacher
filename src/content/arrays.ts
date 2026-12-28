@@ -1,4 +1,5 @@
 ﻿import type { Lesson, Tone } from '../types'
+import { arrayTaps } from './arrays-taps'
 import { array, vars, visual } from './trace'
 
 const prices = [7, 2, 4, 1, 6]
@@ -14,6 +15,7 @@ export const arrays: Lesson = {
     'You need the first match, the best value so far, or a running count.',
     'A single scan can carry forward information from earlier positions.',
   ],
+  taps: arrayTaps,
   blocks: [
     { kind: 'text', text: 'In these lessons, an **array** is a row of values we can get by position. We use Python lists for it. A position is called an **index**, and counting starts at zero. In `[7, 2, 4]`, index 1 holds the number 2.' },
     { kind: 'text', text: '`range(len(values))` produces the valid indexes from zero up to the list length, leaving out the length itself. If the list is empty, the loop has no turns. `values[i]` reads the item at the current index `i`.' },
@@ -101,7 +103,7 @@ export const arrays: Lesson = {
   exercises: [
     {
       title: 'Find the first full bin',
-      prompt: 'Each value in `counts` is the number of items in a bin. Return the index of the first bin whose count is at least `goal`. Use zero for the first index. Return `-1` if there is no qualifying bin.',
+      prompt: 'Find the first number in `counts` that is `goal` or more.\n\nReturn its box number, counting from 0.\n\nIf there isn’t one, return `-1`.',
       difficulty: 'warm-up',
       functionName: 'first_full_bin',
       starterCode: 'def first_full_bin(counts, goal):\n    pass',
@@ -121,7 +123,7 @@ export const arrays: Lesson = {
     },
     {
       title: 'Buy once and sell later',
-      prompt: 'The list `prices` gives the price of a collectible on successive days. You may buy one collectible and sell it on a later day. Return the greatest amount you can gain, or zero if skipping the trade is best.',
+      prompt: '`prices` holds one price for each day.\n\nBuy once, then sell on a later day. Return the most you can make.\n\nIf you can’t make anything, return `0`.',
       difficulty: 'easy',
       leetcodeUrl: 'https://leetcode.com/problems/best-time-to-buy-and-sell-stock/',
       functionName: 'best_gain',
