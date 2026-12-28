@@ -1,0 +1,156 @@
+/* Code-editor greys with a green run colour and orange markers, light and dark. */
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces */
+  --bg: #f0f0f0;
+  --surface: #ffffff;
+  --surface-subtle: #f5f5f5;
+  --surface-code: #fafafa;
+  --border: #e2e2e2;
+  --border-strong: #b8b8b8;
+
+  /* Typography */
+  --ink: #262626;
+  --ink-secondary: #4a4a4a;
+  --ink-muted: #666666;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', Menlo, Consolas, monospace;
+
+  /* Brand accent: calm botanical forest teal (WCAG AA+ with white text) */
+  --accent: #15803d;
+  --accent-hover: #116932;
+  --accent-soft: #e8f7ed;
+  --accent-border: #94d3aa;
+  --accent-ink: #ffffff;
+
+  /* Warm pointer/highlight accent */
+  --pointer-bg: #fef3c7;
+  --pointer-border: #d97706;
+  --pointer-ink: #78350f;
+
+  /* Diagram & status tones (all WCAG AA+ contrast, paired with symbols/borders) */
+  --tone-active-bg: #eff6ff;
+  --tone-active-border: #1d4ed8;
+  --tone-active-ink: #1e3a8a;
+
+  --tone-good-bg: #eefbf3;
+  --tone-good-border: #15803d;
+  --tone-good-ink: #14532d;
+
+  --tone-bad-bg: #fef2f2;
+  --tone-bad-border: #b91c1c;
+  --tone-bad-ink: #7f1d1d;
+
+  --tone-muted-bg: #f1f5f9;
+  --tone-muted-border: #64748b;
+  --tone-muted-ink: #475569;
+
+  /* Symbol drawn on a solid tone colour */
+  --tone-symbol: #ffffff;
+
+  /* Problem difficulty */
+  --easy: #00756e;
+  --medium: #995c00;
+  --warm-up: #2563eb;
+
+  /* Python syntax */
+  --code-keyword: #0000c8;
+  --code-def: #7a4f00;
+  --code-string: #a31515;
+  --code-number: #0b7a4b;
+  --code-comment: #4f7a28;
+  --code-bool: #0000c8;
+
+  /* Focus ring */
+  --focus-ring: #2563eb;
+
+  /* Code line highlight */
+  --code-active-bg: #fef3c7;
+  --code-active-bar: #b45309;
+
+  /* Geometry */
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --shadow-sm: 0 1px 2px rgba(28, 36, 43, 0.06);
+  --shadow-md: 0 4px 14px rgba(28, 36, 43, 0.07);
+  --transition-fast: 180ms ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f0f0f;
+    --surface: #262626;
+    --surface-subtle: #333333;
+    --surface-code: #1e1e1e;
+    --border: #3d3d3d;
+    --border-strong: #5c5c5c;
+
+    --ink: #eff1f6;
+    --ink-secondary: #c5c8d0;
+    --ink-muted: #a3a6ae;
+
+    --accent: #2cbb5d;
+    --accent-hover: #4cc575;
+    --accent-soft: #1f3527;
+    --accent-border: #2f6b45;
+    --accent-ink: #06170c;
+
+    --pointer-bg: #3b2a0c;
+    --pointer-border: #ffa116;
+    --pointer-ink: #fde68a;
+
+    --tone-active-bg: #172542;
+    --tone-active-border: #60a5fa;
+    --tone-active-ink: #dbeafe;
+
+    --tone-good-bg: #112e1d;
+    --tone-good-border: #4ade80;
+    --tone-good-ink: #dcfce7;
+
+    --tone-bad-bg: #38181a;
+    --tone-bad-border: #f87171;
+    --tone-bad-ink: #fee2e2;
+
+    --tone-muted-bg: #232a33;
+    --tone-muted-border: #94a3b8;
+    --tone-muted-ink: #cbd5e1;
+
+    --tone-symbol: #0b1015;
+
+    --easy: #1cbaba;
+    --medium: #ffb700;
+    --warm-up: #7cb8ff;
+
+    --code-keyword: #6cb2f0;
+    --code-def: #dcdcaa;
+    --code-string: #d99a80;
+    --code-number: #b5cea8;
+    --code-comment: #7fae66;
+    --code-bool: #6cb2f0;
+
+    --focus-ring: #60a5fa;
+
+    --code-active-bg: #3d3013;
+    --code-active-bar: #ffa116;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
