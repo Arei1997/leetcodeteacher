@@ -115,6 +115,26 @@
   color: var(--tone-bad-border);
 }
 
+.ask-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 32px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--pointer-border);
+  border-radius: var(--radius-sm);
+  background: var(--pointer-bg);
+  color: var(--pointer-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ask-btn:hover {
+  background: color-mix(in srgb, var(--pointer-border) 28%, var(--pointer-bg));
+}
+
 .lesson-count {
   color: var(--ink-muted);
   font-size: 0.8125rem;
@@ -1186,6 +1206,7 @@
   }
 
   .row-meta,
+  .ask-btn,
   .bar-link-text,
   .splitter {
     display: none;

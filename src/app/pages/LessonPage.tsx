@@ -152,25 +152,30 @@ export function LessonPage({
           </nav>
         }
         center={
-          exercise && (
-            <>
-              {busy && (
-                <button type="button" className="run-btn run-btn--stop" onClick={stop}>
-                  <Icon name="stop" size={14} /> Stop
+          <>
+            {exercise && (
+              <>
+                {busy && (
+                  <button type="button" className="run-btn run-btn--stop" onClick={stop}>
+                    <Icon name="stop" size={14} /> Stop
+                  </button>
+                )}
+                <button
+                  ref={runButtonRef}
+                  type="button"
+                  className="run-btn"
+                  onClick={runCode}
+                  aria-disabled={busy}
+                  title="Run your code (Ctrl+Enter)"
+                >
+                  <Icon name="play" size={14} /> {runLabel}
                 </button>
-              )}
-              <button
-                ref={runButtonRef}
-                type="button"
-                className="run-btn"
-                onClick={runCode}
-                aria-disabled={busy}
-                title="Run your code (Ctrl+Enter)"
-              >
-                <Icon name="play" size={14} /> {runLabel}
-              </button>
-            </>
-          )
+              </>
+            )}
+            <button type="button" className="ask-btn" onClick={() => setShowAsk(true)}>
+              <Icon name="chat" /> Ask Claude
+            </button>
+          </>
         }
         right={
           <span className="lesson-count">
