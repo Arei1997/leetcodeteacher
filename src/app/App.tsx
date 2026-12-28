@@ -13,6 +13,7 @@ import {
   setDraft,
   type ProgressState,
 } from './lib/storage'
+import { FileList } from './components/FileList'
 import { TopBar } from './components/TopBar'
 import { HomePage } from './pages/HomePage'
 import { LessonPage } from './pages/LessonPage'
@@ -81,7 +82,7 @@ export function App() {
   }, [activeLesson])
 
   return (
-    <div className="app-shell">
+    <div className={activeLessonId ? 'app-shell' : 'app-shell app-shell--home'}>
       <a
         href="#main-content"
         className="skip-link"
@@ -93,6 +94,8 @@ export function App() {
       >
         Skip to content
       </a>
+
+      <FileList lessons={activeLessons} progress={progress} activeId={activeLessonId} lessonLinkFn={linkForLesson} />
 
       {!activeLessonId ? (
           <HomePage

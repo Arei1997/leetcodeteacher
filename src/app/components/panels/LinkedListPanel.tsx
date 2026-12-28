@@ -197,7 +197,6 @@ export function LinkedListPanel({
                     y={stubY}
                     width={40}
                     height={20}
-                    rx={6}
                     className="svg-null-box"
                   />
                   <text x={dotX} y={stubY + 10} className="svg-null-text svg-null-text--sm">
@@ -291,7 +290,6 @@ export function LinkedListPanel({
                   y={nodeY}
                   width={box.totalW}
                   height={NODE_H}
-                  rx={10}
                   className={`svg-node-rect${toneClass}`}
                   strokeDasharray={toneStrokeDash(tone)}
                 />
@@ -338,7 +336,6 @@ export function LinkedListPanel({
                             y={pillY}
                             width={pillW}
                             height={20}
-                            rx={10}
                             className="svg-pointer-pill"
                           />
                           <text x={anchorX} y={pillY + 10.5} className="svg-pointer-text">
@@ -361,7 +358,6 @@ export function LinkedListPanel({
                 y={nullY}
                 width={NULL_W}
                 height={NULL_H}
-                rx={8}
                 className="svg-null-box"
               />
               <text x={nullX + NULL_W / 2} y={nullY + NULL_H / 2} className="svg-null-text">
@@ -388,7 +384,6 @@ export function LinkedListPanel({
                           y={pillY}
                           width={pillW}
                           height={20}
-                          rx={10}
                           className="svg-pointer-pill"
                         />
                         <text x={nullX + NULL_W / 2} y={pillY + 10.5} className="svg-pointer-text">

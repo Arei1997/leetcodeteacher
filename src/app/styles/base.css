@@ -17,8 +17,6 @@ body {
   font-family: var(--font-sans);
   line-height: 1.65;
   overflow-x: clip;
-  /* Show >= as the two keys you type, not as one joined symbol. */
-  font-variant-ligatures: none;
 }
 
 a {
@@ -40,7 +38,7 @@ select {
 }
 
 :focus-visible {
-  outline: 2.5px solid var(--focus-ring);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -64,7 +62,6 @@ select {
   padding: 0.55rem 0.9rem;
   background: var(--accent);
   color: var(--accent-ink);
-  border-radius: var(--radius-sm);
   font-weight: 600;
   text-decoration: none;
 }
@@ -78,7 +75,6 @@ select {
   font-family: var(--font-mono);
   font-size: 0.88em;
   padding: 0.1em 0.36em;
-  border-radius: 5px;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   overflow-wrap: anywhere;
@@ -98,7 +94,6 @@ select {
   justify-content: center;
   gap: 0.4rem;
   padding: 0.55rem 1rem;
-  border-radius: var(--radius-sm);
   border: 1px solid transparent;
   font-weight: 600;
   font-size: 0.94rem;
@@ -144,13 +139,12 @@ select {
 }
 
 .btn--secondary {
-  background: var(--surface);
+  background: #3a3d41;
   color: var(--ink);
-  border-color: var(--border-strong);
 }
 
 .btn--secondary:hover:not(:disabled) {
-  background: var(--surface-subtle);
+  background: #4a4e53;
 }
 
 .btn--ghost {
@@ -170,20 +164,17 @@ select {
   min-height: 44px;
   padding: 0 0.6rem;
   border: 0;
-  border-radius: var(--radius-sm);
   background: none;
-  color: var(--ink-secondary);
+  color: var(--accent);
   font-size: 1rem;
   text-align: left;
-  text-decoration: underline;
-  text-decoration-color: var(--border-strong);
+  text-decoration: none;
   text-underline-offset: 4px;
   cursor: pointer;
 }
 
 .quiet-btn:hover:not(:disabled) {
-  color: var(--ink);
-  text-decoration-color: currentColor;
+  text-decoration: underline;
 }
 
 .quiet-btn:disabled {
@@ -193,46 +184,10 @@ select {
 
 .btn--danger {
   background: var(--tone-bad-border);
-  color: #ffffff;
+  color: var(--tone-symbol);
   border-color: var(--tone-bad-border);
 }
 
 .btn--danger:hover:not(:disabled) {
   opacity: 0.9;
-}
-
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.18rem 0.55rem;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  border: 1px solid transparent;
-  white-space: nowrap;
-}
-
-.status-pill--good {
-  background: var(--tone-good-bg);
-  color: var(--tone-good-ink);
-  border-color: var(--tone-good-border);
-}
-
-.status-pill--bad {
-  background: var(--tone-bad-bg);
-  color: var(--tone-bad-ink);
-  border-color: var(--tone-bad-border);
-}
-
-.status-pill--active {
-  background: var(--tone-active-bg);
-  color: var(--tone-active-ink);
-  border-color: var(--tone-active-border);
-}
-
-.status-pill--neutral {
-  background: var(--surface-subtle);
-  color: var(--ink-secondary);
-  border-color: var(--border);
 }
