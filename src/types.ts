@@ -78,6 +78,14 @@ export interface Exercise {
   starterCode: string
   /** Revealed one at a time, from nudge to near-answer. */
   hints: string[]
+  /** The logic in plain words, worked through on one example. */
+  breakdown: {
+    /** The whole trick in a sentence or two. */
+    idea: string
+    example: string
+    /** `see` is what the step does to the example. `lines` are 1-based lines of `solution`. */
+    steps: { say: string; see: string; lines: number[]; panels?: Panel[] }[]
+  }
   solution: string
   solutionNotes: string // rich
   complexity: { time: string; space: string; why: string }

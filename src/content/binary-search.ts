@@ -110,6 +110,16 @@ export const binarySearch: Lesson = {
       functionName: 'middle_index',
       starterCode: 'def middle_index(left, right):\n    pass',
       hints: ['The middle is halfway between the two ends.', 'Find the average of left and right, then round down.', 'Return (left + right) // 2.'],
+      breakdown: {
+        idea: 'Halfway is the two ends added together, then halved.',
+        example: 'left = 4, right = 9',
+        steps: [
+          { say: 'Add the two ends.', see: '4 + 9 = 13', lines: [2],
+            panels: [array('Boxes 4 to 9', ['·', '·', '·', '·', '·', '·', '·', '·', '·', '·'], { pointers: [{ name: 'left', index: 4 }, { name: 'right', index: 9 }], tones: { 0: 'muted', 1: 'muted', 2: 'muted', 3: 'muted' } })] },
+          { say: 'Halve it and round down.', see: '13 // 2 = 6', lines: [2],
+            panels: [array('Boxes 4 to 9', ['·', '·', '·', '·', '·', '·', '·', '·', '·', '·'], { pointers: [{ name: 'left', index: 4 }, { name: 'middle', index: 6 }, { name: 'right', index: 9 }], tones: { 0: 'muted', 1: 'muted', 2: 'muted', 3: 'muted', 6: 'good' } })] },
+        ],
+      },
       solution: 'def middle_index(left, right):\n    return (left + right) // 2',
       solutionNotes: 'A one-item range points to itself. Floor division chooses the lower index when the exact halfway point sits between two indexes.',
       complexity: { time: 'O(1)', space: 'O(1)', why: 'Only one addition and one division are needed.' },
@@ -126,6 +136,23 @@ export const binarySearch: Lesson = {
       functionName: 'find_locker',
       starterCode: 'def find_locker(lockers, target):\n    pass',
       hints: ['In a sorted list, comparing the middle value with the target can rule out one whole side.', 'Keep inclusive left and right indexes. While left <= right, check the midpoint.', 'If the middle is too small, move left to mid + 1. If it is too large, move right to mid - 1. Return mid on a match and -1 when the range is empty.'],
+      breakdown: {
+        idea: 'Look in the middle. Throw away the half it can’t be in.',
+        example: 'lockers = [2, 5, 9, 12, 17, 23, 30], target = 17',
+        steps: [
+          { say: 'Start with the whole row.', see: 'left = 0, right = 6', lines: [2, 3],
+            panels: [array('lockers', [2, 5, 9, 12, 17, 23, 30], { pointers: [{ name: 'left', index: 0 }, { name: 'right', index: 6 }] })] },
+          { say: 'While boxes are left, find the middle one.', see: '(0 + 6) // 2 = 3', lines: [4, 5],
+            panels: [array('lockers', [2, 5, 9, 12, 17, 23, 30], { pointers: [{ name: 'left', index: 0 }, { name: 'mid', index: 3 }, { name: 'right', index: 6 }], tones: { 3: 'active' } })] },
+          { say: 'Is it the target? Return its box number.', see: 'Later: box 4 holds 17, so return 4', lines: [6, 7],
+            panels: [array('lockers', [2, 5, 9, 12, 17, 23, 30], { pointers: [{ name: 'mid', index: 4 }], tones: { 0: 'muted', 1: 'muted', 2: 'muted', 3: 'muted', 4: 'good', 5: 'muted', 6: 'muted' } })] },
+          { say: 'Too small? Keep only the right half.', see: '12 < 17, so left = 4', lines: [8, 9],
+            panels: [array('lockers', [2, 5, 9, 12, 17, 23, 30], { pointers: [{ name: 'left', index: 4 }, { name: 'right', index: 6 }], tones: { 0: 'muted', 1: 'muted', 2: 'muted', 3: 'muted' } })] },
+          { say: 'Too big? Keep only the left half.', see: '23 > 17, so right = 4', lines: [10, 11],
+            panels: [array('lockers', [2, 5, 9, 12, 17, 23, 30], { pointers: [{ name: 'left', index: 4 }, { name: 'right', index: 4 }], tones: { 0: 'muted', 1: 'muted', 2: 'muted', 3: 'muted', 5: 'muted', 6: 'muted' } })] },
+          { say: 'If no boxes are left, return -1.', see: 'Not needed here', lines: [12] },
+        ],
+      },
       solution: `def find_locker(lockers, target):
     left = 0
     right = len(lockers) - 1

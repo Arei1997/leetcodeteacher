@@ -108,6 +108,19 @@ export const arrays: Lesson = {
       functionName: 'first_full_bin',
       starterCode: 'def first_full_bin(counts, goal):\n    pass',
       hints: ['Walk from left to right so the first qualifying bin comes first.', 'Loop over range(len(counts)) and use >= to ask whether counts[index] reaches goal.', 'Return index as soon as the condition is true. Return -1 after the loop.'],
+      breakdown: {
+        idea: 'Look from left to right. Stop at the first number that is big enough.',
+        example: 'counts = [1, 4, 6], goal = 4',
+        steps: [
+          { say: 'Go through the boxes from the left.', see: 'Box 0, then box 1, then box 2', lines: [2],
+            panels: [array('counts', [1, 4, 6], { pointers: [{ name: 'index', index: 0 }] })] },
+          { say: 'Ask: is this number goal or more?', see: '1 >= 4? No. 4 >= 4? Yes.', lines: [3],
+            panels: [array('counts', [1, 4, 6], { pointers: [{ name: 'index', index: 1 }], tones: { 0: 'bad', 1: 'active' } })] },
+          { say: 'If yes, return its box number and stop.', see: 'return 1', lines: [4],
+            panels: [array('counts', [1, 4, 6], { pointers: [{ name: 'index', index: 1 }], tones: { 0: 'bad', 1: 'good' } })] },
+          { say: 'If you run out of boxes, return -1.', see: 'Not needed here', lines: [5] },
+        ],
+      },
       solution: `def first_full_bin(counts, goal):
     for index in range(len(counts)):
         if counts[index] >= goal:
@@ -129,6 +142,24 @@ export const arrays: Lesson = {
       functionName: 'best_gain',
       starterCode: 'def best_gain(prices):\n    pass',
       hints: ['For a fixed selling day, ask which earlier price makes the most profitable purchase.', 'Carry the cheapest price as you scan. Start with the first price if the list has any days.', 'Check today’s gain using the earlier cheapest price. Then update cheapest for future days.'],
+      breakdown: {
+        idea: 'Remember the cheapest price so far. Check what selling today would make.',
+        example: 'prices = [7, 2, 4, 1, 6]',
+        steps: [
+          { say: 'No prices? Return 0.', see: 'There are 5 prices, so carry on', lines: [2, 3],
+            panels: [array('prices', [7, 2, 4, 1, 6])] },
+          { say: 'Call the first price the cheapest. Set best to 0.', see: 'cheapest = 7, best = 0', lines: [4, 5],
+            panels: [array('prices', [7, 2, 4, 1, 6], { pointers: [{ name: 'cheapest', index: 0 }], tones: { 0: 'active' } }), vars('Notes', { best: 0 })] },
+          { say: 'Go day by day. Take the cheapest away from today’s price.', see: 'Last day: 6 - 1 = 5', lines: [6, 7, 8],
+            panels: [array('prices', [7, 2, 4, 1, 6], { pointers: [{ name: 'cheapest', index: 3 }, { name: 'today', index: 4 }], tones: { 3: 'active', 4: 'active' } })] },
+          { say: 'Is that more than best? Save it.', see: '5 > 2, so best = 5', lines: [9, 10],
+            panels: [array('prices', [7, 2, 4, 1, 6], { pointers: [{ name: 'cheapest', index: 3 }, { name: 'today', index: 4 }], tones: { 3: 'good', 4: 'good' } }), vars('Notes', { best: 5 })] },
+          { say: 'Is today’s price the new cheapest? Save it.', see: 'At price 1: 1 < 2, so cheapest = 1', lines: [11, 12],
+            panels: [array('prices', [7, 2, 4, 1, 6], { pointers: [{ name: 'cheapest', index: 3 }], tones: { 3: 'active' } })] },
+          { say: 'After the last day, return best.', see: '5', lines: [13],
+            panels: [vars('Notes', { best: 5 })] },
+        ],
+      },
       solution: `def best_gain(prices):
     if len(prices) == 0:
         return 0

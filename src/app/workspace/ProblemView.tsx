@@ -3,6 +3,7 @@ import { CodeBlock } from '../components/CodeBlock'
 import { Icon } from '../components/Icon'
 import { RichText } from '../components/RichText'
 import { parameterNames } from '../lib/signature'
+import { Breakdown } from './Breakdown'
 import { Difficulty } from './Difficulty'
 
 interface ProblemViewProps {
@@ -48,6 +49,8 @@ export function ProblemView({ exercise, number, solved }: ProblemViewProps) {
           </dl>
         </section>
       ))}
+
+      <Breakdown exercise={exercise} />
 
       <div className="disclosures">
         {exercise.hints.map((hint, i) => (

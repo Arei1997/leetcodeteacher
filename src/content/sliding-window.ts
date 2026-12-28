@@ -147,6 +147,22 @@ export const slidingWindow: Lesson = {
       functionName: 'best_average',
       starterCode: 'def best_average(scores, width):\n    pass',
       hints: ['All the windows have the same width, so the one with the greatest sum also has the greatest average.', 'When right points at the newly included item, right - width points at the item leaving.', 'Subtract the outgoing score and add the incoming score to total. Track the greatest sum as best and finish by returning best / width.'],
+      breakdown: {
+        idea: 'Slide a window along the scores. One score leaves and one joins.',
+        example: 'scores = [4, -2, 3, 5, 1], width = 3',
+        steps: [
+          { say: 'Add up the first window.', see: '4 + -2 + 3 = 5', lines: [2, 3, 4],
+            panels: [array('scores', [4, -2, 3, 5, 1], { window: { start: 0, end: 2 } }), vars('Notes', { total: 5 })] },
+          { say: 'Call that the best so far.', see: 'best = 5', lines: [5],
+            panels: [array('scores', [4, -2, 3, 5, 1], { window: { start: 0, end: 2 } }), vars('Notes', { total: 5, best: 5 })] },
+          { say: 'Slide along. Take off the score leaving, add the one joining.', see: '5 - 4 + 5 = 6', lines: [6, 7],
+            panels: [array('scores', [4, -2, 3, 5, 1], { tones: { 0: 'muted', 3: 'good' }, window: { start: 1, end: 3 } }), vars('Notes', { total: 6, best: 5 })] },
+          { say: 'Is the new total bigger? Save it.', see: '6 > 5, so best = 6', lines: [8, 9],
+            panels: [array('scores', [4, -2, 3, 5, 1], { window: { start: 1, end: 3 } }), vars('Notes', { total: 6, best: 6 })] },
+          { say: 'At the end, divide the best total by the width.', see: '9 / 3 = 3', lines: [10],
+            panels: [array('scores', [4, -2, 3, 5, 1], { tones: { 2: 'good', 3: 'good', 4: 'good' }, window: { start: 2, end: 4 } }), vars('Notes', { total: 9, best: 9 })] },
+        ],
+      },
       solution: `def best_average(scores, width):
     total = 0
     for index in range(width):
@@ -174,6 +190,24 @@ export const slidingWindow: Lesson = {
       functionName: 'longest_distinct',
       starterCode: 'def longest_distinct(text):\n    pass',
       hints: ['Grow a repeat-free window by reading one new character at a time.', 'Keep a dictionary of last positions. If the new character was last seen at or after left, move left past that position.', 'After moving left if needed, save the new position and compare right - left + 1 with the best length.'],
+      breakdown: {
+        idea: 'Stretch a window to the right. If a letter repeats, move the left edge past it.',
+        example: 'text = abbae',
+        steps: [
+          { say: 'Start with left and best at 0, and nothing seen.', see: 'left = 0, best = 0, last = {}', lines: [2, 3, 4],
+            panels: [array('text', ['a', 'b', 'b', 'a', 'e'], { pointers: [{ name: 'left', index: 0 }] }), map('Letter, and where it was last seen', new Map<string | number, string | number>([]))] },
+          { say: 'Go letter by letter. Where did you last see it?', see: 'Second b: last seen in box 1', lines: [5, 6, 7],
+            panels: [array('text', ['a', 'b', 'b', 'a', 'e'], { pointers: [{ name: 'left', index: 0 }, { name: 'right', index: 2 }], tones: { 1: 'bad', 2: 'active' }, window: { start: 0, end: 1 } }), map('Letter, and where it was last seen', new Map<string | number, string | number>([['a', 0], ['b', 1]]))] },
+          { say: 'Is that inside the window? Move left just past it.', see: '1 >= 0, so left = 2', lines: [8, 9],
+            panels: [array('text', ['a', 'b', 'b', 'a', 'e'], { pointers: [{ name: 'left', index: 2 }, { name: 'right', index: 2 }], tones: { 0: 'muted', 1: 'muted', 2: 'active' }, window: { start: 2, end: 2 } }), map('Letter, and where it was last seen', new Map<string | number, string | number>([['a', 0], ['b', 1]]))] },
+          { say: 'Save where this letter is now.', see: 'last[b] = 2', lines: [10],
+            panels: [array('text', ['a', 'b', 'b', 'a', 'e'], { pointers: [{ name: 'left', index: 2 }, { name: 'right', index: 2 }], tones: { 0: 'muted', 1: 'muted', 2: 'active' }, window: { start: 2, end: 2 } }), map('Letter, and where it was last seen', new Map<string | number, string | number>([['a', 0], ['b', 2]]))] },
+          { say: 'Measure the window. Save it if it is the longest.', see: 'At e: 4 - 2 + 1 = 3, so best = 3', lines: [11, 12, 13],
+            panels: [array('text', ['a', 'b', 'b', 'a', 'e'], { pointers: [{ name: 'left', index: 2 }, { name: 'right', index: 4 }], tones: { 0: 'muted', 1: 'muted', 2: 'good', 3: 'good', 4: 'good' }, window: { start: 2, end: 4 } }), vars('Notes', { length: 3, best: 3 })] },
+          { say: 'After the last letter, return best.', see: '3', lines: [14],
+            panels: [vars('Notes', { best: 3 })] },
+        ],
+      },
       solution: `def longest_distinct(text):
     left = 0
     best = 0

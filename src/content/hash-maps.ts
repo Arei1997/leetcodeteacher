@@ -133,6 +133,18 @@ export const hashMaps: Lesson = {
       functionName: 'tally_snacks',
       starterCode: 'def tally_snacks(votes):\n    pass',
       hints: ['What should you store under each snack name?', 'Loop through the votes. counts.get(snack, 0) gives the count before this vote.', 'Assign counts[snack] = counts.get(snack, 0) + 1 inside the loop. Return counts afterward.'],
+      breakdown: {
+        idea: 'Keep one count for each name. Add 1 each time you see it.',
+        example: 'votes = plum, pear, plum',
+        steps: [
+          { say: 'Start with an empty dictionary.', see: 'counts = {}', lines: [2],
+            panels: [array('votes', ['plum', 'pear', 'plum']), map('counts', new Map<string | number, string | number>([]))] },
+          { say: 'Go vote by vote. Add 1 to that snack’s count.', see: 'Second plum: 1 + 1 = 2', lines: [3, 4],
+            panels: [array('votes', ['plum', 'pear', 'plum'], { pointers: [{ name: 'snack', index: 2 }], tones: { 2: 'active' } }), map('counts', new Map<string | number, string | number>([['plum', 2], ['pear', 1]]))] },
+          { say: 'After the last vote, return the counts.', see: 'plum: 2, pear: 1', lines: [5],
+            panels: [map('counts', new Map<string | number, string | number>([['plum', 2], ['pear', 1]]))] },
+        ],
+      },
       solution: `def tally_snacks(votes):
     counts = {}
     for snack in votes:
@@ -155,6 +167,23 @@ export const hashMaps: Lesson = {
       functionName: 'matching_tags',
       starterCode: 'def matching_tags(prices, budget):\n    pass',
       hints: ['For a current price p, the only earlier price that works is budget - p.', 'Keep a dictionary from earlier prices to their first indexes. Check for the partner before adding p.', 'Scan indexes from left to right. If the partner is present, return [first[partner], index]. Otherwise add p only if p has no saved index.'],
+      breakdown: {
+        idea: 'For each price, work out the partner it needs. Have you already seen it?',
+        example: 'prices = [8, 3, 5, 2], budget = 10',
+        steps: [
+          { say: 'Start an empty dictionary of prices you have seen.', see: 'first = {}', lines: [2],
+            panels: [array('prices', [8, 3, 5, 2]), map('Prices seen, and their box', new Map<string | number, string | number>([]))] },
+          { say: 'Go through the prices from the left.', see: 'The last price is 2, in box 3', lines: [3, 4],
+            panels: [array('prices', [8, 3, 5, 2], { pointers: [{ name: 'index', index: 3 }], tones: { 3: 'active' } }), map('Prices seen, and their box', new Map<string | number, string | number>([[8, 0], [3, 1], [5, 2]]))] },
+          { say: 'Take the price from the budget. That is the partner.', see: '10 - 2 = 8', lines: [5],
+            panels: [array('prices', [8, 3, 5, 2], { pointers: [{ name: 'index', index: 3 }], tones: { 3: 'active' } }), vars('Notes', { budget: 10, price: 2, partner: 8 })] },
+          { say: 'Seen the partner? Return both box numbers.', see: '8 was in box 0, so return [0, 3]', lines: [6, 7],
+            panels: [array('prices', [8, 3, 5, 2], { pointers: [{ name: 'partner', index: 0 }, { name: 'index', index: 3 }], tones: { 0: 'good', 3: 'good' } }), map('Prices seen, and their box', new Map<string | number, string | number>([[8, 0], [3, 1], [5, 2]]))] },
+          { say: 'If not, save this price and its box number.', see: 'Back at the start: first[8] = 0', lines: [8, 9],
+            panels: [array('prices', [8, 3, 5, 2], { pointers: [{ name: 'index', index: 0 }], tones: { 0: 'active' } }), map('Prices seen, and their box', new Map<string | number, string | number>([[8, 0]]))] },
+          { say: 'If no pair works, return an empty list.', see: 'Not needed here', lines: [10] },
+        ],
+      },
       solution: `def matching_tags(prices, budget):
     first = {}
     for index in range(len(prices)):

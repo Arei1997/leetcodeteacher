@@ -818,6 +818,94 @@
   margin: 0;
 }
 
+/* How a problem works, one step at a time */
+.breakdown {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+}
+
+.breakdown h2 {
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.breakdown p {
+  margin: 0;
+}
+
+.breakdown-example {
+  color: var(--ink-muted);
+  font-size: 1rem;
+}
+
+.breakdown ol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.breakdown li {
+  position: relative;
+  padding-left: 1.75rem;
+  counter-increment: step;
+}
+
+.breakdown li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  color: var(--ink-muted);
+}
+
+.breakdown-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+}
+
+/* Room for a two-line step, so the picture stays put. */
+.breakdown-step > [role='status'] {
+  min-height: 7rem;
+}
+
+.breakdown-see,
+.breakdown-code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+}
+
+.breakdown-see {
+  color: var(--code-comment);
+}
+
+.breakdown-code {
+  margin-top: 0.35rem;
+  padding: 0.4rem 0.7rem;
+  overflow-x: auto;
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.breakdown-code > span {
+  display: block;
+  white-space: pre;
+}
+
+.breakdown-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+}
+
 /* Quiz */
 .quiz-card {
   display: flex;
