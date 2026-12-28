@@ -116,6 +116,22 @@ export const twoPointers: Lesson = {
       functionName: 'mirror_word',
       starterCode: 'def mirror_word(word):\n    pass',
       hints: ['Compare the first and last characters before looking farther in.', 'Start left at 0 and right at len(word) - 1. Keep going while left < right.', 'Return False at the first difference (use !=). Move both indexes toward the middle after a match. Return True after the loop.'],
+      breakdown: {
+        idea: 'Compare the two ends, then move inwards.',
+        example: 'word = level',
+        steps: [
+          { say: 'Put left on the first letter and right on the last.', see: 'left = 0, right = 4', lines: [2, 3],
+            panels: [array('word', ['l', 'e', 'v', 'e', 'l'], { pointers: [{ name: 'left', index: 0 }, { name: 'right', index: 4 }] })] },
+          { say: 'Keep going until they meet.', see: '0 < 4, so carry on', lines: [4],
+            panels: [array('word', ['l', 'e', 'v', 'e', 'l'], { pointers: [{ name: 'left', index: 0 }, { name: 'right', index: 4 }], tones: { 0: 'active', 4: 'active' } })] },
+          { say: 'Are the two letters different? Return False.', see: 'l and l match, so carry on', lines: [5, 6],
+            panels: [array('word', ['l', 'e', 'v', 'e', 'l'], { pointers: [{ name: 'left', index: 0 }, { name: 'right', index: 4 }], tones: { 0: 'good', 4: 'good' } })] },
+          { say: 'Move both one step inwards.', see: 'left = 1, right = 3', lines: [7, 8],
+            panels: [array('word', ['l', 'e', 'v', 'e', 'l'], { pointers: [{ name: 'left', index: 1 }, { name: 'right', index: 3 }], tones: { 0: 'muted', 1: 'active', 3: 'active', 4: 'muted' } })] },
+          { say: 'If they meet with no difference, return True.', see: 'True', lines: [9],
+            panels: [array('word', ['l', 'e', 'v', 'e', 'l'], { tones: { 0: 'good', 1: 'good', 2: 'good', 3: 'good', 4: 'good' } })] },
+        ],
+      },
       solution: `def mirror_word(word):
     left = 0
     right = len(word) - 1
@@ -140,6 +156,23 @@ export const twoPointers: Lesson = {
       functionName: 'pair_from_ends',
       starterCode: 'def pair_from_ends(prices, budget):\n    pass',
       hints: ['Compare the cheapest and priciest remaining prices.', 'When the sum is too small, the cheapest cannot work. When it is too large, the priciest cannot work.', 'Loop while left < right. On a match, return [left + 1, right + 1]. Return [] if the loop runs out of pairs.'],
+      breakdown: {
+        idea: 'Add the two ends. The answer tells you which end to move.',
+        example: 'prices = [1, 2, 4, 5, 7, 9], budget = 9',
+        steps: [
+          { say: 'Put left on the smallest price and right on the biggest.', see: 'left = 0, right = 5', lines: [2, 3],
+            panels: [array('prices', [1, 2, 4, 5, 7, 9], { pointers: [{ name: 'left', index: 0 }, { name: 'right', index: 5 }] })] },
+          { say: 'While they have not met, add the two prices.', see: '1 + 9 = 10', lines: [4, 5],
+            panels: [array('prices', [1, 2, 4, 5, 7, 9], { pointers: [{ name: 'left', index: 0 }, { name: 'right', index: 5 }], tones: { 0: 'active', 5: 'active' } }), vars('Notes', { total: 10 })] },
+          { say: 'Exactly the budget? Return both places, counting from 1.', see: 'Later: 2 + 7 = 9, so return [2, 5]', lines: [6, 7],
+            panels: [array('prices', [1, 2, 4, 5, 7, 9], { pointers: [{ name: 'left', index: 1 }, { name: 'right', index: 4 }], tones: { 0: 'muted', 1: 'good', 4: 'good', 5: 'muted' } }), vars('Notes', { total: 9 })] },
+          { say: 'Too small? Move left up to a bigger price.', see: '1 + 7 = 8, so left moves to the 2', lines: [8, 9],
+            panels: [array('prices', [1, 2, 4, 5, 7, 9], { pointers: [{ name: 'left', index: 1 }, { name: 'right', index: 4 }], tones: { 0: 'muted', 1: 'active', 5: 'muted' } })] },
+          { say: 'Too big? Move right down to a smaller price.', see: '1 + 9 = 10, so right moves to the 7', lines: [10, 11],
+            panels: [array('prices', [1, 2, 4, 5, 7, 9], { pointers: [{ name: 'left', index: 0 }, { name: 'right', index: 4 }], tones: { 4: 'active', 5: 'muted' } })] },
+          { say: 'If they meet, no pair works. Return an empty list.', see: 'Not needed here', lines: [12] },
+        ],
+      },
       solution: `def pair_from_ends(prices, budget):
     left = 0
     right = len(prices) - 1

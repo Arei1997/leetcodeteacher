@@ -223,6 +223,7 @@ export const devFixtureLessons: Lesson[] = [
           'A Python `set` lets you check `if x in seen:` in `O(1)` average time.',
           'Loop through `nums`. If `x` is already in `seen`, return `True`; otherwise add `x` to `seen`.',
         ],
+        breakdown: { idea: 'The trick.', example: 'nums = [1]', steps: [{ say: 'Do it.', see: '1', lines: [2] }] },
         solution:
           'def has_duplicate(nums):\n    seen = set()\n    for x in nums:\n        if x in seen:\n            return True\n        seen.add(x)\n    return False\n',
         solutionNotes:

@@ -245,6 +245,21 @@ describe.each(lessons)('$id', lesson => {
     }
   })
 
+  it('breaks every problem into short steps that cover the whole solution', () => {
+    for (const { title, breakdown, solution } of lesson.exercises) {
+      const covered = new Set(breakdown.steps.flatMap(step => step.lines))
+      // Line 1 is the def line, which the starter code already has.
+      expect([...covered].sort((a, b) => a - b), title).toEqual(solution.split('\n').slice(1).map((_, i) => i + 2))
+      expect(breakdown.idea.length, title).toBeLessThanOrEqual(90)
+      expect(breakdown.example.trim()).toBeTruthy()
+      for (const step of breakdown.steps) {
+        expect(step.say.length, step.say).toBeLessThanOrEqual(70)
+        expect(step.see.trim()).toBeTruthy()
+        step.panels?.forEach(checkPanel)
+      }
+    }
+  })
+
   it('keeps frame highlights and panel references within bounds', () => {
     expect(visuals.length).toBeGreaterThanOrEqual(2)
     for (const { code, frames } of visuals) {

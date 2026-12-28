@@ -30,6 +30,19 @@ function treePanel(active?: Node, tone: Tone = 'active'): Panel {
   }
 }
 
+/** A root with only a left child. */
+function small(active: 'top' | 'child'): Panel {
+  return {
+    kind: 'tree',
+    label: 'Tree',
+    rootId: 'top',
+    nodes: [
+      { id: 'top', value: '8', left: 'child', right: null, tone: active === 'top' ? 'active' : undefined },
+      { id: 'child', value: '2', left: null, right: null, tone: active === 'child' ? 'good' : undefined },
+    ],
+  }
+}
+
 function branch(value: number, left: Json = null, right: Json = null): Json {
   return { value, left, right }
 }
@@ -150,6 +163,22 @@ def depth_by_queue(root):
       functionName: 'root_children',
       starterCode: 'def root_children(root):\n    pass',
       hints: ['If there is no root, the answer is already known.', 'Start a counter at zero and check both child fields for a node.', 'Add one for root["left"] if it is not None, and do the same for root["right"].'],
+      breakdown: {
+        idea: 'Look left, look right, and count what is there.',
+        example: 'a root with only a left child',
+        steps: [
+          { say: 'No tree? Return 0.', see: 'There is a root, so carry on', lines: [2, 3],
+            panels: [small('top')] },
+          { say: 'Start counting at 0.', see: 'count = 0', lines: [4],
+            panels: [small('top'), vars('Notes', { count: 0 })] },
+          { say: 'Is there a left child? Add 1.', see: 'Yes, so count = 1', lines: [5, 6],
+            panels: [small('child'), vars('Notes', { count: 1 })] },
+          { say: 'Is there a right child? Add 1.', see: 'No, so count stays at 1', lines: [7, 8],
+            panels: [small('top'), vars('Notes', { count: 1 })] },
+          { say: 'Return the count.', see: '1', lines: [9],
+            panels: [vars('Notes', { count: 1 })] },
+        ],
+      },
       solution: `def root_children(root):
     if root is None:
         return 0
@@ -176,6 +205,20 @@ def depth_by_queue(root):
       functionName: 'max_depth',
       starterCode: 'def max_depth(root):\n    pass',
       hints: ['What depth can an empty tree contribute?', 'A downward route from this node can go through either the left child or the right child. Find the depth of each smaller tree.', 'Return 0 if root is None. Otherwise return 1 + max(max_depth(root["left"]), max_depth(root["right"])).'],
+      breakdown: {
+        idea: 'Ask each child how deep it goes. Take the bigger answer and add 1.',
+        example: 'a tree 3 deep on the left and 1 deep on the right',
+        steps: [
+          { say: 'Nothing here? The depth is 0.', see: 'There is a root, so carry on', lines: [2, 3],
+            panels: [treePanel(root)] },
+          { say: 'Ask the left child how deep it goes.', see: 'left_depth = 3', lines: [4],
+            panels: [treePanel(left), vars('Notes', { left_depth: 3 })] },
+          { say: 'Ask the right child how deep it goes.', see: 'right_depth = 1', lines: [5],
+            panels: [treePanel(right), vars('Notes', { left_depth: 3, right_depth: 1 })] },
+          { say: 'Take the bigger one. Add 1 for this node.', see: '1 + 3 = 4', lines: [6],
+            panels: [treePanel(root, 'good'), vars('Notes', { depth: 4 })] },
+        ],
+      },
       solution: `def max_depth(root):
     if root is None:
         return 0

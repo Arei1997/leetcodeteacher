@@ -80,6 +80,13 @@ print(bags)`, emit => {
       functionName: 'add_bags',
       starterCode: 'def add_bags(left, right):\n    pass',
       hints: ['What would you do on paper with the two counts?', 'Python adds two numbers with +.', 'Put left + right after return inside the function.'],
+      breakdown: {
+        idea: 'Put the two numbers together.',
+        example: 'left = 2, right = 4',
+        steps: [
+          { say: 'Add the two numbers and return the answer.', see: '2 + 4 = 6', lines: [2] },
+        ],
+      },
       solution: 'def add_bags(left, right):\n    return left + right',
       solutionNotes: 'The caller gives each input name a number. The function adds the numbers and gives back the sum.',
       complexity: { time: 'O(1)', space: 'O(1)', why: 'There is one addition and no growing collection of values. The next lesson explains this shorthand.' },
@@ -99,6 +106,20 @@ print(bags)`, emit => {
       functionName: 'running_totals',
       starterCode: 'def running_totals(counts):\n    pass',
       hints: ['You need to remember both the latest total and the list of totals already written down.', 'Start total at zero and totals as an empty list. Loop through counts in order.', 'Add the current count to total, append total to totals, then return totals after the loop.'],
+      breakdown: {
+        idea: 'Keep one total. Write it down after every table.',
+        example: 'counts = [2, 4, 1]',
+        steps: [
+          { say: 'Start the total at 0, with an empty list.', see: 'total = 0, totals = []', lines: [2, 3],
+            panels: [array('counts', [2, 4, 1]), array('totals', [])] },
+          { say: 'Go through the counts. Add each one to the total.', see: 'First count: 0 + 2 = 2', lines: [4, 5],
+            panels: [array('counts', [2, 4, 1], { pointers: [{ name: 'count', index: 0 }] }), vars('Notes', { total: 2 })] },
+          { say: 'Write the new total at the end of the list.', see: 'totals = [2]', lines: [6],
+            panels: [array('counts', [2, 4, 1], { pointers: [{ name: 'count', index: 0 }] }), array('totals', [2], { tones: { 0: 'good' } })] },
+          { say: 'After the last count, return the list.', see: '[2, 6, 7]', lines: [7],
+            panels: [array('counts', [2, 4, 1]), array('totals', [2, 6, 7], { tones: { 0: 'good', 1: 'good', 2: 'good' } })] },
+        ],
+      },
       solution: `def running_totals(counts):
     total = 0
     totals = []

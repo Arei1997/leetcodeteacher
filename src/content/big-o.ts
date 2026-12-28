@@ -104,6 +104,16 @@ export const bigO: Lesson = {
       functionName: 'handshake_count',
       starterCode: 'def handshake_count(guests):\n    pass',
       hints: ['For each person, how many other people could they greet?', 'Multiplying guests by guests - 1 counts every handshake twice.', 'Return guests * (guests - 1) // 2 to count each pair once.'],
+      breakdown: {
+        idea: 'Count every greeting, then halve it.',
+        example: 'guests = 4',
+        steps: [
+          { say: 'Each guest can greet everyone but themselves.', see: '4 * 3 = 12', lines: [2],
+            panels: [array('Guest A greets everyone else', ['A', 'B', 'C', 'D'], { tones: { 0: 'active', 1: 'good', 2: 'good', 3: 'good' } })] },
+          { say: 'That counts every handshake twice, so halve it.', see: '12 // 2 = 6', lines: [2],
+            panels: [array('The same handshake, counted twice', ['A to B', 'B to A'], { tones: { 0: 'good', 1: 'muted' } })] },
+        ],
+      },
       solution: 'def handshake_count(guests):\n    return guests * (guests - 1) // 2',
       solutionNotes: 'The same formula gives zero for an empty room and a room with one person. It uses the guest count directly.',
       complexity: { time: 'O(1)', space: 'O(1)', why: 'The formula performs a fixed number of arithmetic operations on a few numbers.' },
@@ -120,6 +130,22 @@ export const bigO: Lesson = {
       functionName: 'count_matching_pairs',
       starterCode: 'def count_matching_pairs(badges):\n    pass',
       hints: ['For each badge, count only partners already seen so every pair is counted once.', 'Use a dictionary of prior badge counts. The new badge makes one pair with each earlier badge carrying its code.', 'Read earlier = counts.get(code, 0), add earlier to pairs, and save earlier + 1 under that code.'],
+      breakdown: {
+        idea: 'Each new badge pairs up with every matching badge before it.',
+        example: 'badges = [4, 1, 4, 4]',
+        steps: [
+          { say: 'Start with 0 pairs and an empty tally.', see: 'pairs = 0, counts = {}', lines: [2, 3],
+            panels: [array('badges', [4, 1, 4, 4]), map('Tally', new Map<string | number, string | number>([]))] },
+          { say: 'Go badge by badge. How many like it came before?', see: 'Last badge: two 4s came before', lines: [4, 5],
+            panels: [array('badges', [4, 1, 4, 4], { pointers: [{ name: 'code', index: 3 }], tones: { 0: 'good', 2: 'good', 3: 'active' } }), map('Tally', new Map<string | number, string | number>([[4, 2], [1, 1]]))] },
+          { say: 'Add that many pairs.', see: '1 + 2 = 3', lines: [6],
+            panels: [array('badges', [4, 1, 4, 4], { pointers: [{ name: 'code', index: 3 }], tones: { 0: 'good', 2: 'good', 3: 'active' } }), vars('Notes', { pairs: 3 })] },
+          { say: 'Add this badge to the tally.', see: 'counts[4] = 3', lines: [7],
+            panels: [array('badges', [4, 1, 4, 4], { pointers: [{ name: 'code', index: 3 }], tones: { 3: 'active' } }), map('Tally', new Map<string | number, string | number>([[4, 3], [1, 1]]))] },
+          { say: 'After the last badge, return the pairs.', see: '3', lines: [8],
+            panels: [vars('Notes', { pairs: 3 })] },
+        ],
+      },
       solution: `def count_matching_pairs(badges):
     pairs = 0
     counts = {}

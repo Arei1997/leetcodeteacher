@@ -30,6 +30,21 @@ function listPanel(nodes: Node[], pointers: Record<string, Node | null>, active?
   }
 }
 
+/** Nodes A, B and C hold 4, 6 and 9. `links` names where each one points, with `-` for None. */
+function route(links: string, pointers: Record<string, string | null>, active?: string): ListPanel {
+  return {
+    kind: 'linked-list',
+    label: 'Chain',
+    nodes: ['A', 'B', 'C'].map((id, i) => ({
+      id,
+      value: String([4, 6, 9][i]),
+      next: links[i] === '-' ? null : links[i]!,
+      tone: id === active ? 'active' : undefined,
+    })),
+    pointers: Object.entries(pointers).map(([name, nodeId]) => ({ name, nodeId })),
+  }
+}
+
 function chainValues(head: Node | null): number[] {
   const values: number[] = []
   for (let node = head; node !== null; node = node.next) values.push(node.value)
@@ -146,6 +161,22 @@ export const linkedLists: Lesson = {
       functionName: 'read_chain',
       starterCode: 'def read_chain(head):\n    pass',
       hints: ['Keep one variable pointing to the node you are reading.', 'While that node is not None, append its value to the result list.', 'After reading a node, move to node["next"]. Return the result after the loop finishes.'],
+      breakdown: {
+        idea: 'Start at the front. Read a value, follow the link, repeat.',
+        example: '4 → 6 → 9',
+        steps: [
+          { say: 'Start an empty list. Stand on the first node.', see: 'values = [], node is the 4', lines: [2, 3],
+            panels: [route('BC-', { node: 'A' }), array('values', [])] },
+          { say: 'Keep going while there is a node.', see: 'There is a node, so carry on', lines: [4],
+            panels: [route('BC-', { node: 'A' }, 'A'), array('values', [])] },
+          { say: 'Write down its value.', see: 'values = [4]', lines: [5],
+            panels: [route('BC-', { node: 'A' }, 'A'), array('values', [4], { tones: { 0: 'good' } })] },
+          { say: 'Follow the link to the next node.', see: 'node is now the 6', lines: [6],
+            panels: [route('BC-', { node: 'B' }, 'B'), array('values', [4])] },
+          { say: 'When the chain ends, return the list.', see: '[4, 6, 9]', lines: [7],
+            panels: [route('BC-', { node: null }), array('values', [4, 6, 9], { tones: { 0: 'good', 1: 'good', 2: 'good' } })] },
+        ],
+      },
       solution: `def read_chain(head):
     values = []
     node = head
@@ -169,6 +200,22 @@ export const linkedLists: Lesson = {
       functionName: 'reverse_chain',
       starterCode: 'def reverse_chain(head):\n    pass',
       hints: ['Separate the part already reversed from the part you have yet to visit.', 'Start previous at None. Save the current node’s next link before changing it.', 'Set current["next"] to previous, then move previous to current and current to the saved next node. Return previous when current reaches None.'],
+      breakdown: {
+        idea: 'Walk along the chain and turn each arrow around.',
+        example: '4 → 6 → 9',
+        steps: [
+          { say: 'Stand on the first node, with nothing behind you.', see: 'previous = None, current is the 4', lines: [2, 3],
+            panels: [route('BC-', { previous: null, current: 'A' }, 'A')] },
+          { say: 'While there is a node, save the next one first.', see: 'following is the 6', lines: [4, 5],
+            panels: [route('BC-', { previous: null, current: 'A', following: 'B' }, 'A')] },
+          { say: 'Turn the arrow around to point behind you.', see: '4 now points to None', lines: [6],
+            panels: [route('-C-', { previous: null, current: 'A', following: 'B' }, 'A')] },
+          { say: 'Take one step forward.', see: 'previous is the 4, current is the 6', lines: [7, 8],
+            panels: [route('-C-', { previous: 'A', current: 'B' }, 'B')] },
+          { say: 'At the end, previous is the new front. Return it.', see: '9 → 6 → 4', lines: [9],
+            panels: [route('-AB', { previous: 'C', current: null })] },
+        ],
+      },
       solution: `def reverse_chain(head):
     previous = None
     current = head

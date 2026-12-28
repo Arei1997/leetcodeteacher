@@ -1,5 +1,5 @@
 ﻿import type { Lesson } from '../types'
-import { array, vars, visual } from './trace'
+import { array, map, vars, visual } from './trace'
 
 const brackets = '[({})]()'
 const openingFor = new Map([[')', '('], [']', '['], ['}', '{']])
@@ -124,6 +124,22 @@ export const stacks: Lesson = {
       functionName: 'remaining_stickers',
       starterCode: 'def remaining_stickers(actions):\n    pass',
       hints: ['The sticker you remove is the one you added most recently.', 'Keep the remaining stickers in a list. Add new stickers with append.', 'On an undo, pop only if len(stickers) > 0. Return the list after processing all actions.'],
+      breakdown: {
+        idea: 'Pile the stickers up. Undo takes the top one off.',
+        example: 'actions = star, leaf, undo, moon',
+        steps: [
+          { say: 'Start with an empty pile.', see: 'stickers = []', lines: [2],
+            panels: [{ kind: 'stack', label: 'Pile', items: [] }] },
+          { say: 'Go through the actions in order.', see: 'star, then leaf, then undo, then moon', lines: [3],
+            panels: [array('actions', ['star', 'leaf', 'undo', 'moon'], { pointers: [{ name: 'action', index: 0 }], tones: { 0: 'active' } })] },
+          { say: 'Is it undo? Take off the top sticker, if there is one.', see: 'star, leaf becomes star', lines: [4, 5, 6],
+            panels: [array('actions', ['star', 'leaf', 'undo', 'moon'], { pointers: [{ name: 'action', index: 2 }], tones: { 0: 'muted', 1: 'muted', 2: 'active' } }), { kind: 'stack', label: 'Pile', items: ['star'] }] },
+          { say: 'Anything else? Put it on top.', see: 'star becomes star, moon', lines: [7, 8],
+            panels: [array('actions', ['star', 'leaf', 'undo', 'moon'], { pointers: [{ name: 'action', index: 3 }], tones: { 0: 'muted', 1: 'muted', 2: 'muted', 3: 'active' } }), { kind: 'stack', label: 'Pile', items: ['star', 'moon'], topTone: 'good' }] },
+          { say: 'After the last action, return the pile.', see: 'star, moon', lines: [9],
+            panels: [{ kind: 'stack', label: 'Pile', items: ['star', 'moon'] }] },
+        ],
+      },
       solution: `def remaining_stickers(actions):
     stickers = []
     for action in actions:
@@ -150,6 +166,24 @@ export const stacks: Lesson = {
       functionName: 'balanced_brackets',
       starterCode: 'def balanced_brackets(symbols):\n    pass',
       hints: ['Which opener must the next closer match?', 'Save each opener on a stack. A dictionary can tell you the opener required for each closer.', 'On a closer, return False if the stack is empty or its top differs from the required opener. Otherwise pop. End by checking that the stack is empty.'],
+      breakdown: {
+        idea: 'The last bracket opened must be the first one closed.',
+        example: 'symbols = ([])',
+        steps: [
+          { say: 'Write down which opener each closer needs. Start an empty pile.', see: '] needs [', lines: [2, 3],
+            panels: [map('Closer, and the opener it needs', new Map<string | number, string | number>([[')', '('], [']', '['], ['}', '{']])), { kind: 'stack', label: 'Pile', items: [] }] },
+          { say: 'Go through the brackets in order.', see: '( then [ then ] then )', lines: [4],
+            panels: [array('symbols', ['(', '[', ']', ')'], { pointers: [{ name: 'symbol', index: 0 }], tones: { 0: 'active' } })] },
+          { say: 'A closer? If the top of the pile is not its opener, return False.', see: '] needs [, and [ is on top. Good.', lines: [5, 6, 7, 8, 9],
+            panels: [array('symbols', ['(', '[', ']', ')'], { pointers: [{ name: 'symbol', index: 2 }], tones: { 0: 'muted', 1: 'muted', 2: 'active' } }), { kind: 'stack', label: 'Pile', items: ['(', '['], topTone: 'good' }] },
+          { say: 'If it matches, take the opener off the pile.', see: '([ becomes (', lines: [10],
+            panels: [array('symbols', ['(', '[', ']', ')'], { pointers: [{ name: 'symbol', index: 2 }], tones: { 0: 'muted', 1: 'muted', 2: 'good' } }), { kind: 'stack', label: 'Pile', items: ['('] }] },
+          { say: 'An opener? Put it on top of the pile.', see: '( becomes ([', lines: [11, 12],
+            panels: [array('symbols', ['(', '[', ']', ')'], { pointers: [{ name: 'symbol', index: 1 }], tones: { 0: 'muted', 1: 'active' } }), { kind: 'stack', label: 'Pile', items: ['(', '['], topTone: 'active' }] },
+          { say: 'At the end, the pile must be empty.', see: 'It is empty, so return True', lines: [13],
+            panels: [array('symbols', ['(', '[', ']', ')'], { tones: { 0: 'good', 1: 'good', 2: 'good', 3: 'good' } }), { kind: 'stack', label: 'Pile', items: [] }] },
+        ],
+      },
       solution: `def balanced_brackets(symbols):
     opening_for = {")": "(", "]": "[", "}": "{"}
     stack = []
