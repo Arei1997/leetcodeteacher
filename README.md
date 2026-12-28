@@ -4,6 +4,10 @@
 
 Learn LeetCode patterns from scratch with step-by-step diagrams and Python practice in the browser.
 
+**[Open the app](https://arei1997.github.io/leetcodeteacher/)**. It redeploys whenever `master` changes.
+
+To run it on your own computer:
+
 ```
 npm install
 npm run dev
