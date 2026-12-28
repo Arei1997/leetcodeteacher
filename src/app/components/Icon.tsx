@@ -14,6 +14,11 @@ const PATHS = {
   eye: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
   eyeOff: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM4 4l16 16',
   chat: 'M4 5h16v11H10l-5 4v-4H4z',
+  close: 'M6 6l12 12M18 6L6 18',
+  dockLeft: 'M4 5h16v14H4zM10 5v14',
+  dockRight: 'M4 5h16v14H4zM14 5v14',
+  dockBottom: 'M4 5h16v14H4zM4 13h16',
+  dockTabs: 'M4 5h16v14H4zM4 10h16M12 5v5',
   file: 'M6 3h8l4 4v14H6zM14 3v4h4',
 } as const
 

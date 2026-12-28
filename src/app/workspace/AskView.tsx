@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { CodeBlock } from '../components/CodeBlock'
 import { Icon } from '../components/Icon'
 import { RichText } from '../components/RichText'
@@ -9,6 +9,8 @@ interface AskViewProps {
   inApp: boolean
   suggestions: string[]
   messages: readonly ChatMessage[]
+  draft: string
+  onDraft: (draft: string) => void
   busy: boolean
   error: string | null
   onAsk: (question: string) => void
@@ -27,8 +29,7 @@ function Message({ message }: { message: ChatMessage }) {
   )
 }
 
-export function AskView({ inApp, suggestions, messages, busy, error, onAsk, onStop, onClear }: AskViewProps) {
-  const [draft, setDraft] = useState('')
+export function AskView({ inApp, suggestions, messages, draft, onDraft, busy, error, onAsk, onStop, onClear }: AskViewProps) {
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const logRef = useRef<HTMLDivElement>(null)
   const followRef = useRef(true)
@@ -43,7 +44,7 @@ export function AskView({ inApp, suggestions, messages, busy, error, onAsk, onSt
     if (busy || !question.trim()) return
     followRef.current = true
     onAsk(question.trim())
-    setDraft('')
+    onDraft('')
     inputRef.current?.focus()
   }
 
@@ -106,7 +107,7 @@ export function AskView({ inApp, suggestions, messages, busy, error, onAsk, onSt
           value={draft}
           aria-label="Your question"
           placeholder="Ask anything, like “what does range do?”"
-          onChange={(e) => setDraft(e.target.value)}
+          onChange={(e) => onDraft(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
               e.preventDefault()

@@ -143,6 +143,7 @@
 
 /* Workspace panes */
 .workspace {
+  position: relative;
   display: flex;
   height: calc(100dvh - 48px);
   padding: 0 8px 8px;
@@ -154,6 +155,18 @@
 .home:focus,
 .not-found:focus {
   outline: none;
+}
+
+.work-area {
+  display: flex;
+  min-width: 0;
+}
+
+.read-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .work-column {
@@ -182,8 +195,7 @@
   flex-shrink: 0;
 }
 
-.pane--tests,
-.pane--read {
+.pane--tests {
   flex: 1;
 }
 
@@ -896,6 +908,54 @@
 }
 
 /* Ask Claude */
+@media (min-width: 861px) {
+  .ask-handle {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .ask-handle:active {
+    cursor: grabbing;
+  }
+}
+
+.ask-places {
+  display: inline-flex;
+  margin-left: auto;
+}
+
+.ask-places .icon-btn,
+.ask-places + .icon-btn {
+  min-width: 28px;
+  height: 28px;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.ask-places .icon-btn[aria-pressed='true'] {
+  color: var(--accent);
+}
+
+.drop-preview {
+  position: absolute;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--tone-active-border);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--tone-active-border) 22%, transparent);
+  pointer-events: none;
+}
+
+.drop-preview span {
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--tone-active-bg);
+  color: var(--tone-active-ink);
+  font-weight: 600;
+}
+
 .ask {
   flex: 1;
   display: flex;
@@ -1227,9 +1287,9 @@
   }
 
   .workspace[data-view='read'] .work-column,
-  .workspace[data-view='code'] .pane--read,
+  .workspace[data-view='code'] .read-column,
+  .workspace[data-view='tests'] .read-column,
   .workspace[data-view='code'] .pane--tests,
-  .workspace[data-view='tests'] .pane--read,
   .workspace[data-view='tests'] .pane--code {
     display: none;
   }
