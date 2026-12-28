@@ -15,6 +15,13 @@ npm run dev
 
 Then open the address it prints. The first time you run code, the app downloads Python for the browser, so you need to be online. Progress is saved in your browser.
 
+## Asking Claude
+
+**Ask Claude** in a lesson answers questions about the lesson, your code and your last test result.
+
+- On your own computer, it answers inside the app using your Claude Code login. No API key is needed. Install Claude Code and sign in by running `claude` once.
+- On the website, it opens claude.ai with your question filled in.
+
 `npm test` also needs Python installed, because it checks every exercise solution.
 
 - [Curriculum](docs/CURRICULUM.md): the 18 topics and 75 problems

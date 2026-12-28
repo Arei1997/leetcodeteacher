@@ -2,9 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import type { Lesson } from '../../types'
 import { Icon, type IconName } from '../components/Icon'
 import { TopBar } from '../components/TopBar'
+import { claudeLink, type AskContext } from '../lib/askPrompt'
 import { exerciseKey, type ProgressState } from '../lib/storage'
+import { useAsk } from '../lib/useAsk'
 import { pythonRunner } from '../runner/pythonRunner'
 import type { RunnerPhase, RunResult } from '../runner/types'
+import { AskView } from '../workspace/AskView'
 import { CodeEditor } from '../workspace/CodeEditor'
 import { LessonView } from '../workspace/LessonView'
 import { ProblemView } from '../workspace/ProblemView'
@@ -28,6 +31,9 @@ interface LessonPageProps {
   onDraftChange: (exKey: string, code: string) => void
   onDraftClear: (exKey: string) => void
 }
+
+/** `npm run dev` includes a helper that uses this computer's Claude login. The website has none. */
+const ASK_IN_APP = import.meta.env.DEV
 
 type MobileView = 'read' | 'code' | 'tests'
 
@@ -78,6 +84,8 @@ export function LessonPage({
   const [mobileView, setMobileView] = useState<MobileView>('read')
   const [cursor, setCursor] = useState({ line: 1, column: 1 })
   const [confirmReset, setConfirmReset] = useState(false)
+  const [showAsk, setShowAsk] = useState(false)
+  const chat = useAsk()
   const columns = useSplit('columns', 44)
   const rows = useSplit('rows', 58)
   const runButtonRef = useRef<HTMLButtonElement>(null)
@@ -104,6 +112,17 @@ export function LessonPage({
     if (result.kind === 'completed' && result.allPassed) {
       onExerciseSolved(lesson.id, exKey, lesson.exercises.length)
     }
+  }
+
+  const askClaude = (question: string) => {
+    const context: AskContext = { lesson, exercise, readingLesson: !showProblem, code, run }
+    if (!ASK_IN_APP) {
+      window.open(claudeLink(context, question), '_blank', 'noopener')
+      return
+    }
+    setShowAsk(true)
+    setMobileView('read')
+    void chat.ask(question, context)
   }
 
   const stop = () => {
@@ -248,6 +267,7 @@ export function LessonPage({
                 phase={runningKey === exKey ? phase : 'idle'}
                 result={run?.result ?? null}
                 stale={stale}
+                onExplain={() => askClaude('What went wrong in my code?')}
               />
             )}
           </section>
@@ -257,7 +277,7 @@ export function LessonPage({
 
         <section className="pane pane--read" aria-label="Lesson and problems">
           <nav className="pane-tabs" aria-label="Lesson and problems">
-            <a href={lessonLinkFn(lesson.id)} className="pane-tab" aria-current={!showProblem ? 'page' : undefined}>
+            <a href={lessonLinkFn(lesson.id)} className="pane-tab" aria-current={!showAsk && !showProblem ? 'page' : undefined} onClick={() => setShowAsk(false)}>
               <Icon name="book" /> Lesson
             </a>
             {lesson.exercises.map((ex, i) => (
@@ -265,16 +285,36 @@ export function LessonPage({
                 key={i}
                 href={lessonLinkFn(lesson.id, i + 1)}
                 className="pane-tab"
-                aria-current={showProblem && i === active ? 'page' : undefined}
+                aria-current={!showAsk && showProblem && i === active ? 'page' : undefined}
+                onClick={() => setShowAsk(false)}
                 title={ex.title}
               >
                 <Icon name={solvedKeys.includes(exerciseKey(lesson.id, i, ex.functionName)) ? 'check' : 'file'} />
                 Problem {i + 1}
               </a>
             ))}
+            <button type="button" className="pane-tab" aria-current={showAsk ? 'page' : undefined} onClick={() => setShowAsk(true)}>
+              <Icon name="chat" /> Ask Claude
+            </button>
           </nav>
-          {/* Both stay mounted so diagrams, quizzes and scroll position survive switching. */}
-          <div className="pane-scroll" hidden={showProblem}>
+          {showAsk && (
+            <AskView
+              inApp={ASK_IN_APP}
+              suggestions={
+                showProblem
+                  ? ['Give me a hint', 'Explain the problem more simply', 'What does my code do?']
+                  : ['Explain this lesson more simply', 'Give me an everyday example', 'Quiz me on this']
+              }
+              messages={chat.messages}
+              busy={chat.busy}
+              error={chat.error}
+              onAsk={askClaude}
+              onStop={chat.stop}
+              onClear={chat.clear}
+            />
+          )}
+          {/* These stay mounted so diagrams, quizzes and scroll position survive switching. */}
+          <div className="pane-scroll" hidden={showAsk || showProblem}>
             <LessonView
               lesson={lesson}
               completed={progress.completedLessons.includes(lesson.id)}
@@ -286,7 +326,7 @@ export function LessonPage({
             />
           </div>
           {lesson.exercises.map((ex, i) => (
-            <div key={i} className="pane-scroll" hidden={!showProblem || i !== active}>
+            <div key={i} className="pane-scroll" hidden={showAsk || !showProblem || i !== active}>
               <ProblemView
                 exercise={ex}
                 number={i + 1}

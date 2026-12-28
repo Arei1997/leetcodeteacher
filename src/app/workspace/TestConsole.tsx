@@ -133,6 +133,10 @@ function ResultView({ exercise, result }: { exercise: Exercise; result: RunResul
   }
 }
 
+function isFailure(result: RunResult): boolean {
+  return result.kind === 'compile-error' || result.kind === 'timeout' || (result.kind === 'completed' && !result.allPassed)
+}
+
 interface TestConsoleProps {
   exercise: Exercise
   tab: 'cases' | 'result'
@@ -141,10 +145,11 @@ interface TestConsoleProps {
   result: RunResult | null
   /** The code has changed since `result` was produced. */
   stale: boolean
+  onExplain: () => void
 }
 
 /** Mount with a `key` per problem. */
-export function TestConsole({ exercise, tab, onTab, phase, result, stale }: TestConsoleProps) {
+export function TestConsole({ exercise, tab, onTab, phase, result, stale, onExplain }: TestConsoleProps) {
   const [selectedCase, setSelectedCase] = useState(0)
   // Each run produces a new object, so use it to reset which case is open.
   const [resultKeys] = useState(() => new WeakMap<RunResult, number>())
@@ -205,6 +210,11 @@ export function TestConsole({ exercise, tab, onTab, phase, result, stale }: Test
                     </p>
                   )}
                   <ResultView key={resultKeys.get(result)} exercise={exercise} result={result} />
+                  {!stale && isFailure(result) && (
+                    <button type="button" className="btn btn--secondary btn--sm explain-btn" onClick={onExplain}>
+                      <Icon name="chat" size={15} /> Ask Claude what went wrong
+                    </button>
+                  )}
                 </>
               ) : (
                 <p className="console-empty">Run your code to see the result here.</p>
