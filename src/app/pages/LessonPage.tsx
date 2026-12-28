@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Lesson } from '../../types'
+import { fileName } from '../components/FileList'
 import { Icon, type IconName } from '../components/Icon'
 import { TopBar } from '../components/TopBar'
 import { claudeLink, type AskContext } from '../lib/askPrompt'
@@ -224,11 +225,6 @@ export function LessonPage({
             </button>
           </>
         }
-        right={
-          <span className="lesson-count">
-            Lesson {lessonIndex + 1} of {totalLessons}
-          </span>
-        }
       />
 
       <main
@@ -309,13 +305,6 @@ export function LessonPage({
               ) : (
                 <p className="console-empty">This lesson has no problems to code.</p>
               )}
-              <div className="status-bar">
-                <span>Python 3</span>
-                <span>Saved on this device</span>
-                <span className="status-cursor">
-                  Ln {cursor.line}, Col {cursor.column}
-                </span>
-              </div>
             </section>
 
             <Splitter direction="rows" label="Resize code and test panels" split={rows} />
@@ -346,7 +335,7 @@ export function LessonPage({
             >
               <nav className="pane-tabs" aria-label="Lesson and problems">
                 <a href={lessonLinkFn(lesson.id)} className="pane-tab" aria-current={!askInTabs && !showProblem ? 'page' : undefined} onClick={leaveAskTab}>
-                  <Icon name="book" /> Lesson
+                  {fileName(lesson)}
                 </a>
                 {lesson.exercises.map((ex, i) => (
                   <a
@@ -422,6 +411,20 @@ export function LessonPage({
           </button>
         ))}
       </nav>}
+
+      <footer className="status-line">
+        <span>
+          Lesson {lessonIndex + 1} of {totalLessons}
+        </span>
+        {showProblem && (
+          <>
+            <span>Saved on this device</span>
+            <span className="status-cursor">
+              Ln {cursor.line}, Col {cursor.column}
+            </span>
+          </>
+        )}
+      </footer>
     </>
   )
 }

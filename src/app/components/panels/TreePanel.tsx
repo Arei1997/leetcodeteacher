@@ -69,7 +69,6 @@ export function TreePanel({ panel, minHeight = 110 }: TreePanelProps) {
             {layout.nodes.map((node) => {
               const tone = node.tone
               const toneClass = tone ? ` svg-node--${tone}` : ''
-              const rx = node.width <= node.height + 6 ? node.height / 2 : 14
               const label = truncate(node.value, 12)
 
               return (
@@ -80,7 +79,6 @@ export function TreePanel({ panel, minHeight = 110 }: TreePanelProps) {
                     y={node.y - node.height / 2}
                     width={node.width}
                     height={node.height}
-                    rx={rx}
                     className={`svg-node-rect${toneClass}`}
                     strokeDasharray={toneStrokeDash(tone)}
                   />

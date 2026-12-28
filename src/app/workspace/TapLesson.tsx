@@ -39,11 +39,7 @@ export function TapLesson({ parts, part, tap, onMove, problemHref, onReadAll }: 
   return (
     <article className="tap">
       <div className="tap-top">
-        <div className="tap-dots" role="img" aria-label={`${tap} of ${current.steps.length} done`}>
-          {current.steps.map((_, i) => (
-            <i key={i} className={i < tap ? 'is-done' : i === tap ? 'is-now' : undefined} />
-          ))}
-        </div>
+        <span>{step ? `${tap + 1} of ${current.steps.length}` : 'Finished'}</span>
         {canSpeak && (
           <button
             type="button"
@@ -191,6 +187,9 @@ function TapCard({ step, code, onSay, onNext, onBack }: TapCardProps) {
           <div className="tap-code">
             {lines.map((tokens, i) => (
               <button key={i} type="button" className={`tap-line${stateOf(i)}`} onClick={() => pick(i)}>
+                <span className="tap-line-number" aria-hidden="true">
+                  {i + 1}
+                </span>
                 <CodeTokens tokens={tokens} />
               </button>
             ))}

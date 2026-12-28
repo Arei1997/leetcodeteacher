@@ -1,148 +1,82 @@
-/* Navy and white. Yellow (--action) only ever marks the next thing to do; green only means done or right. */
+/* VS Code's dark theme. Blue marks what you can press; green only means done or right. Every corner is square. */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
   /* Surfaces */
-  --bg: #f3f5fb;
-  --surface: #ffffff;
-  --surface-subtle: #e7ecf8;
-  --surface-code: #f8faff;
-  --border: #d3daea;
-  --border-strong: #7886ab;
+  --bg: #1e1e1e;
+  --surface: #1e1e1e;
+  --surface-subtle: #2d2d2d;
+  --surface-code: #1e1e1e;
+  --sidebar: #252526;
+  --selected: #37373d;
+  --border: #3c3c3c;
+  --border-strong: #8a8a8a;
 
   /* Typography */
-  --ink: #16213f;
-  --ink-secondary: #3a4668;
-  --ink-muted: #536082;
-  --font-sans: 'Atkinson Hyperlegible Next Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-  --font-mono: 'JetBrains Mono Variable', Menlo, Consolas, monospace;
+  --ink: #e4e4e4;
+  --ink-secondary: #cccccc;
+  --ink-muted: #a6a6a6;
+  --font-sans: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --font-mono: Consolas, 'Cascadia Mono', Menlo, monospace;
 
   /* The next thing to do */
-  --action: #ffd23f;
-  --action-hover: #ffc107;
-  --action-ink: #16213f;
+  --action: #0e70c0;
+  --action-hover: #0a5c9e;
+  --action-ink: #ffffff;
+  --status: #0072be;
 
   /* Links and selection */
-  --accent: #2447b5;
-  --accent-hover: #19358c;
-  --accent-soft: #e5ebfd;
-  --accent-border: #a9bbf0;
-  --accent-ink: #ffffff;
+  --accent: #4daafc;
+  --accent-hover: #7cc2ff;
+  --accent-soft: #04395e;
+  --accent-border: #2b79b8;
+  --accent-ink: #1e1e1e;
 
-  /* Warm pointer/highlight accent */
-  --pointer-bg: #fef3c7;
-  --pointer-border: #d97706;
-  --pointer-ink: #78350f;
+  /* Pointers and changed values */
+  --pointer-bg: #3a3000;
+  --pointer-border: #cca700;
+  --pointer-ink: #ffe28a;
 
   /* Diagram & status tones (all WCAG AA+ contrast, paired with symbols/borders) */
-  --tone-active-bg: #eff6ff;
-  --tone-active-border: #1d4ed8;
-  --tone-active-ink: #1e3a8a;
+  --tone-active-bg: #04395e;
+  --tone-active-border: #4daafc;
+  --tone-active-ink: #e4f2ff;
 
-  --tone-good-bg: #eefbf3;
-  --tone-good-border: #15803d;
-  --tone-good-ink: #14532d;
+  --tone-good-bg: #213a20;
+  --tone-good-border: #89d185;
+  --tone-good-ink: #dff5dd;
 
-  --tone-bad-bg: #fef2f2;
-  --tone-bad-border: #b91c1c;
-  --tone-bad-ink: #7f1d1d;
+  --tone-bad-bg: #4b1f1f;
+  --tone-bad-border: #f48771;
+  --tone-bad-ink: #ffe3dd;
 
-  --tone-muted-bg: #f1f5f9;
-  --tone-muted-border: #64748b;
-  --tone-muted-ink: #475569;
+  --tone-muted-bg: #2d2d2d;
+  --tone-muted-border: #8a8a8a;
+  --tone-muted-ink: #cccccc;
 
   /* Symbol drawn on a solid tone colour */
-  --tone-symbol: #ffffff;
+  --tone-symbol: #1e1e1e;
 
   /* Problem difficulty */
-  --easy: #00756e;
-  --medium: #995c00;
-  --warm-up: #2563eb;
+  --easy: #89d185;
+  --medium: #e2c08d;
+  --warm-up: #4daafc;
 
   /* Python syntax */
-  --code-keyword: #0000c8;
-  --code-def: #7a4f00;
-  --code-string: #a31515;
-  --code-number: #0b7a4b;
-  --code-comment: #4f7a28;
-  --code-bool: #0000c8;
+  --code-keyword: #c586c0;
+  --code-def: #dcdcaa;
+  --code-string: #ce9178;
+  --code-number: #b5cea8;
+  --code-comment: #7fb069;
+  --code-bool: #569cd6;
 
-  /* Focus ring */
-  --focus-ring: #2563eb;
+  --focus-ring: #4daafc;
 
   /* Code line highlight */
-  --code-active-bg: #fef3c7;
-  --code-active-bar: #b45309;
+  --code-active-bg: #3a3000;
+  --code-active-bar: #cca700;
 
-  /* Geometry */
-  --radius-sm: 5px;
-  --radius-md: 8px;
-  --radius-lg: 8px;
-  --shadow-sm: 0 1px 2px rgba(28, 36, 43, 0.06);
-  --shadow-md: 0 4px 14px rgba(28, 36, 43, 0.07);
-  --transition-fast: 180ms ease;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #16203d;
-    --surface: #1f2b4e;
-    --surface-subtle: #2a3862;
-    --surface-code: #1a2546;
-    --border: #3b4a77;
-    --border-strong: #8493c2;
-
-    --ink: #f2f5ff;
-    --ink-secondary: #cdd6f0;
-    --ink-muted: #aab6da;
-
-    --accent: #a9c0ff;
-    --accent-hover: #c8d7ff;
-    --accent-soft: #2a3a6c;
-    --accent-border: #5a70ad;
-    --accent-ink: #16203d;
-
-    --pointer-bg: #3b2a0c;
-    --pointer-border: #ffa116;
-    --pointer-ink: #fde68a;
-
-    --tone-active-bg: #172542;
-    --tone-active-border: #60a5fa;
-    --tone-active-ink: #dbeafe;
-
-    --tone-good-bg: #112e1d;
-    --tone-good-border: #4ade80;
-    --tone-good-ink: #dcfce7;
-
-    --tone-bad-bg: #38181a;
-    --tone-bad-border: #f87171;
-    --tone-bad-ink: #fee2e2;
-
-    --tone-muted-bg: #232a33;
-    --tone-muted-border: #94a3b8;
-    --tone-muted-ink: #cbd5e1;
-
-    --tone-symbol: #0b1015;
-
-    --easy: #1cbaba;
-    --medium: #ffb700;
-    --warm-up: #7cb8ff;
-
-    --code-keyword: #6cb2f0;
-    --code-def: #dcdcaa;
-    --code-string: #d99a80;
-    --code-number: #b5cea8;
-    --code-comment: #7fae66;
-    --code-bool: #6cb2f0;
-
-    --focus-ring: #60a5fa;
-
-    --code-active-bg: #3d3013;
-    --code-active-bar: #ffa116;
-
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
-  }
+  --transition-fast: 120ms ease;
 }
 
 @media (prefers-reduced-motion: reduce) {

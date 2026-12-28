@@ -3,7 +3,6 @@
   margin: 0;
   background: var(--surface-code);
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
   overflow: hidden;
   min-width: 0;
 }
@@ -33,10 +32,6 @@
    ========================================================================== */
 
 .visual-player {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 1.15rem;
   container-type: inline-size;
   display: flex;
   flex-direction: column;
@@ -130,7 +125,6 @@
 .visual-code-pane {
   background: var(--surface-code);
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
   overflow: hidden;
   min-width: 0;
 }
@@ -152,7 +146,6 @@
   color: var(--pointer-ink);
   background: var(--pointer-bg);
   padding: 0.08rem 0.45rem;
-  border-radius: 999px;
 }
 
 .visual-code-scroll {
@@ -253,7 +246,6 @@
   justify-content: center;
   width: 1.15rem;
   height: 1.15rem;
-  border-radius: 50%;
   font-size: 0.68rem;
   font-weight: 700;
   border: 1.5px solid currentColor;
@@ -292,7 +284,6 @@
 .panel-card {
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
   padding: 0.8rem 0.9rem;
   min-width: 0;
 }
@@ -334,7 +325,6 @@
   min-height: 3rem;
   padding: 0.65rem;
   border: 1.5px dashed var(--border-strong);
-  border-radius: var(--radius-sm);
   color: var(--ink-muted);
   font-family: var(--font-mono);
   font-size: 0.84rem;
@@ -381,7 +371,6 @@
   justify-content: center;
   width: 1.05rem;
   height: 1.05rem;
-  border-radius: 50%;
   font-size: 0.65rem;
   font-weight: 700;
   line-height: 1;
@@ -431,22 +420,11 @@
   flex-direction: column;
   align-items: stretch;
   padding: 0.25rem 0.15rem;
-  border-radius: var(--radius-sm);
   transition: background-color var(--transition-fast);
 }
 
 .array-col--in-window {
   background: color-mix(in srgb, var(--accent) 11%, transparent);
-}
-
-.array-col--win-start {
-  border-top-left-radius: var(--radius-sm);
-  border-bottom-left-radius: var(--radius-sm);
-}
-
-.array-col--win-end {
-  border-top-right-radius: var(--radius-sm);
-  border-bottom-right-radius: var(--radius-sm);
 }
 
 .array-pointer-slot {
@@ -468,7 +446,6 @@
 .pointer-pill {
   display: inline-block;
   padding: 0.08rem 0.45rem;
-  border-radius: 999px;
   background: var(--pointer-bg);
   border: 1.5px solid var(--pointer-border);
   color: var(--pointer-ink);
@@ -496,7 +473,6 @@
   padding: 0.4rem 0.5rem;
   background: var(--surface);
   border: 2px solid var(--border-strong);
-  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -545,8 +521,6 @@
   border-left: 2.5px solid var(--accent);
   border-right: 2.5px solid var(--accent);
   border-bottom: 2.5px solid var(--accent);
-  border-bottom-left-radius: 5px;
-  border-bottom-right-radius: 5px;
 }
 
 .array-window-label {
@@ -608,7 +582,6 @@
   padding: 0.4rem 0.65rem;
   background: var(--surface);
   border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
   font-family: var(--font-mono);
   font-size: 0.85rem;
 }
@@ -643,8 +616,6 @@
   border-left: 3px solid var(--border-strong);
   border-right: 3px solid var(--border-strong);
   border-bottom: 3px solid var(--border-strong);
-  border-bottom-left-radius: var(--radius-md);
-  border-bottom-right-radius: var(--radius-md);
   background: color-mix(in srgb, var(--surface-subtle) 55%, transparent);
 }
 
@@ -656,7 +627,6 @@
   padding: 0.42rem 0.65rem;
   background: var(--surface);
   border: 2px solid var(--border-strong);
-  border-radius: var(--radius-sm);
   font-family: var(--font-mono);
   font-size: 0.86rem;
   font-weight: 600;
@@ -676,7 +646,6 @@
 .structure-badge {
   display: inline-block;
   padding: 0.08rem 0.38rem;
-  border-radius: 4px;
   background: var(--accent-soft);
   border: 1px solid var(--accent-border);
   color: var(--accent);
@@ -728,7 +697,6 @@
   padding: 0.42rem 0.7rem;
   background: var(--surface);
   border: 2px solid var(--border-strong);
-  border-radius: var(--radius-sm);
   font-family: var(--font-mono);
   font-size: 0.86rem;
   font-weight: 600;
@@ -747,7 +715,6 @@
   align-items: baseline;
   gap: 0.32rem;
   padding: 0.3rem 0.65rem;
-  border-radius: var(--radius-sm);
   background: var(--surface);
   border: 1.5px solid var(--border);
   font-family: var(--font-mono);
