@@ -3,16 +3,20 @@ import type { Lesson } from '../../types'
 import { Icon, type IconName } from '../components/Icon'
 import { TopBar } from '../components/TopBar'
 import { claudeLink, type AskContext } from '../lib/askPrompt'
+import { loadAskPanel, saveAskPanel, type AskPlace } from '../lib/askPlace'
 import { exerciseKey, type ProgressState } from '../lib/storage'
 import { useAsk } from '../lib/useAsk'
+import { useMediaQuery } from '../lib/useMediaQuery'
 import { pythonRunner } from '../runner/pythonRunner'
 import type { RunnerPhase, RunResult } from '../runner/types'
+import { AskDock, AskPlaceButtons, DropPreview } from '../workspace/AskDock'
 import { AskView } from '../workspace/AskView'
 import { CodeEditor } from '../workspace/CodeEditor'
 import { LessonView } from '../workspace/LessonView'
 import { ProblemView } from '../workspace/ProblemView'
 import { Splitter, useSplit } from '../workspace/Splitter'
 import { TestConsole } from '../workspace/TestConsole'
+import { useAskDrag } from '../workspace/useAskDrag'
 
 interface LessonPageProps {
   lesson: Lesson
@@ -84,10 +88,20 @@ export function LessonPage({
   const [mobileView, setMobileView] = useState<MobileView>('read')
   const [cursor, setCursor] = useState({ line: 1, column: 1 })
   const [confirmReset, setConfirmReset] = useState(false)
-  const [showAsk, setShowAsk] = useState(false)
+  const [askPanel, setAskPanel] = useState(loadAskPanel)
+  // Small screens show one pane at a time, so there the panel is always a tab.
+  const smallScreen = useMediaQuery('(max-width: 860px)')
+  const askPlace = smallScreen ? 'tabs' : askPanel.place
+  const showAsk = askPanel.open
+  const askInTabs = showAsk && askPlace === 'tabs'
   const chat = useAsk()
   const columns = useSplit('columns', 44)
   const rows = useSplit('rows', 58)
+  const askLeft = useSplit('ask-left', 26)
+  const askRight = useSplit('ask-right', 74)
+  const askBottom = useSplit('ask-bottom', 58)
+  const workspaceRef = useRef<HTMLElement>(null)
+  const readColumnRef = useRef<HTMLDivElement>(null)
   const runButtonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => () => pythonRunner.stopActiveRun(), [])
@@ -114,6 +128,21 @@ export function LessonPage({
     }
   }
 
+  const setShowAsk = (open: boolean) => {
+    const next = { ...askPanel, open }
+    setAskPanel(next)
+    saveAskPanel(next)
+  }
+  const moveAsk = (place: AskPlace) => {
+    const next = { place, open: true }
+    setAskPanel(next)
+    saveAskPanel(next)
+  }
+  const { drag, handleProps } = useAskDrag(workspaceRef, readColumnRef, moveAsk)
+  const leaveAskTab = () => {
+    if (askInTabs) setShowAsk(false)
+  }
+
   const askClaude = (question: string) => {
     const context: AskContext = { lesson, exercise, readingLesson: !showProblem, code, run }
     if (!ASK_IN_APP) {
@@ -130,6 +159,36 @@ export function LessonPage({
     // Stop is about to disappear, so keep keyboard users in the same place.
     runButtonRef.current?.focus()
   }
+
+  const askView = (
+    <AskView
+      inApp={ASK_IN_APP}
+      suggestions={
+        showProblem
+          ? ['Give me a hint', 'Explain the problem more simply', 'What does my code do?']
+          : ['Explain this lesson more simply', 'Give me an everyday example', 'Quiz me on this']
+      }
+      messages={chat.messages}
+      draft={chat.draft}
+      onDraft={chat.setDraft}
+      busy={chat.busy}
+      error={chat.error}
+      onAsk={askClaude}
+      onStop={chat.stop}
+      onClear={chat.clear}
+    />
+  )
+  const askDock = (place: AskPlace, size?: number) => (
+    <AskDock
+      place={place}
+      style={size === undefined ? { flex: 1 } : { flex: `0 0 ${size}%` }}
+      handleProps={handleProps}
+      onMove={moveAsk}
+      onClose={() => setShowAsk(false)}
+    >
+      {askView}
+    </AskDock>
+  )
 
   return (
     <>
@@ -185,6 +244,7 @@ export function LessonPage({
       />
 
       <main
+        ref={workspaceRef}
         id="main-content"
         tabIndex={-1}
         className="workspace"
@@ -196,150 +256,175 @@ export function LessonPage({
           }
         }}
       >
-        <div className="work-column" style={{ flexBasis: `${columns.percent}%` }}>
-          <section className="pane pane--code" aria-label="Code" style={{ flexBasis: `${rows.percent}%` }}>
-            <div className="pane-tabs">
-              <span className="pane-title">
-                <Icon name="code" /> Code
-              </span>
-              <span className="pane-file">{exercise ? `${exercise.functionName}.py` : ''}</span>
-              {exercise &&
-                (confirmReset ? (
-                  <span className="reset-confirm" role="group" aria-label="Confirm reset">
-                    Lose your code?
+        {showAsk && askPlace === 'left' && (
+          <>
+            {askDock('left', askLeft.percent)}
+            <Splitter direction="columns" label="Resize Ask Claude" split={askLeft} />
+          </>
+        )}
+        <div
+          className="work-area"
+          style={{ flex: showAsk && askPlace === 'right' ? `0 0 ${askRight.percent}%` : 1 }}
+        >
+          <div className="work-column" style={{ flexBasis: `${columns.percent}%` }}>
+            <section className="pane pane--code" aria-label="Code" style={{ flexBasis: `${rows.percent}%` }}>
+              <div className="pane-tabs">
+                <span className="pane-title">
+                  <Icon name="code" /> Code
+                </span>
+                <span className="pane-file">{exercise ? `${exercise.functionName}.py` : ''}</span>
+                {exercise &&
+                  (confirmReset ? (
+                    <span className="reset-confirm" role="group" aria-label="Confirm reset">
+                      Lose your code?
+                      <button
+                        type="button"
+                        className="btn btn--danger btn--xs"
+                        onClick={() => {
+                          onDraftClear(exKey)
+                          setConfirmReset(false)
+                        }}
+                      >
+                        Reset
+                      </button>
+                      <button type="button" className="btn btn--ghost btn--xs" onClick={() => setConfirmReset(false)}>
+                        Keep it
+                      </button>
+                    </span>
+                  ) : (
                     <button
                       type="button"
-                      className="btn btn--danger btn--xs"
-                      onClick={() => {
-                        onDraftClear(exKey)
-                        setConfirmReset(false)
-                      }}
+                      className="icon-btn"
+                      aria-label="Reset to the starter code"
+                      title="Reset to the starter code"
+                      disabled={code === exercise.starterCode}
+                      onClick={() => setConfirmReset(true)}
                     >
-                      Reset
+                      <Icon name="reset" />
                     </button>
-                    <button type="button" className="btn btn--ghost btn--xs" onClick={() => setConfirmReset(false)}>
-                      Keep it
-                    </button>
-                  </span>
-                ) : (
+                  ))}
+              </div>
+              {exercise ? (
+                <CodeEditor
+                  key={exKey}
+                  label={`Python code for ${exercise.title}`}
+                  value={code}
+                  errorLine={stale ? null : findErrorLine(run?.result ?? null)}
+                  onChange={(next) => {
+                    setConfirmReset(false)
+                    onDraftChange(exKey, next)
+                  }}
+                  onCursor={(line, column) => setCursor({ line, column })}
+                  onRun={() => void runCode()}
+                  onLeave={() => runButtonRef.current?.focus()}
+                />
+              ) : (
+                <p className="console-empty">This lesson has no problems to code.</p>
+              )}
+              <div className="status-bar">
+                <span>Python 3</span>
+                <span>Saved on this device</span>
+                <span className="status-cursor">
+                  Ln {cursor.line}, Col {cursor.column}
+                </span>
+              </div>
+            </section>
+
+            <Splitter direction="rows" label="Resize code and test panels" split={rows} />
+
+            <section className="pane pane--tests" aria-label="Tests">
+              {exercise && (
+                <TestConsole
+                  key={exKey}
+                  exercise={exercise}
+                  tab={consoleTab}
+                  onTab={setConsoleTab}
+                  phase={runningKey === exKey ? phase : 'idle'}
+                  result={run?.result ?? null}
+                  stale={stale}
+                  onExplain={() => askClaude('What went wrong in my code?')}
+                />
+              )}
+            </section>
+          </div>
+
+          <Splitter direction="columns" label="Resize code and lesson panels" split={columns} />
+
+          <div className="read-column" ref={readColumnRef}>
+            <section
+              className="pane pane--read"
+              aria-label="Lesson and problems"
+              style={{ flex: showAsk && askPlace === 'bottom' ? `0 0 ${askBottom.percent}%` : 1 }}
+            >
+              <nav className="pane-tabs" aria-label="Lesson and problems">
+                <a href={lessonLinkFn(lesson.id)} className="pane-tab" aria-current={!askInTabs && !showProblem ? 'page' : undefined} onClick={leaveAskTab}>
+                  <Icon name="book" /> Lesson
+                </a>
+                {lesson.exercises.map((ex, i) => (
+                  <a
+                    key={i}
+                    href={lessonLinkFn(lesson.id, i + 1)}
+                    className="pane-tab"
+                    aria-current={!askInTabs && showProblem && i === active ? 'page' : undefined}
+                    onClick={leaveAskTab}
+                    title={ex.title}
+                  >
+                    <Icon name={solvedKeys.includes(exerciseKey(lesson.id, i, ex.functionName)) ? 'check' : 'file'} />
+                    Problem {i + 1}
+                  </a>
+                ))}
+                {askPlace === 'tabs' && (
                   <button
                     type="button"
-                    className="icon-btn"
-                    aria-label="Reset to the starter code"
-                    title="Reset to the starter code"
-                    disabled={code === exercise.starterCode}
-                    onClick={() => setConfirmReset(true)}
+                    className="pane-tab ask-handle"
+                    aria-current={showAsk ? 'page' : undefined}
+                    title={smallScreen ? undefined : 'Drag to move'}
+                    onClick={() => setShowAsk(true)}
+                    {...(smallScreen ? {} : handleProps)}
                   >
-                    <Icon name="reset" />
+                    <Icon name="chat" /> Ask Claude
                   </button>
-                ))}
-            </div>
-            {exercise ? (
-              <CodeEditor
-                key={exKey}
-                label={`Python code for ${exercise.title}`}
-                value={code}
-                errorLine={stale ? null : findErrorLine(run?.result ?? null)}
-                onChange={(next) => {
-                  setConfirmReset(false)
-                  onDraftChange(exKey, next)
-                }}
-                onCursor={(line, column) => setCursor({ line, column })}
-                onRun={() => void runCode()}
-                onLeave={() => runButtonRef.current?.focus()}
-              />
-            ) : (
-              <p className="console-empty">This lesson has no problems to code.</p>
+                )}
+                {askInTabs && !smallScreen && <AskPlaceButtons place="tabs" onMove={moveAsk} />}
+              </nav>
+              {askInTabs && askView}
+              {/* These stay mounted so diagrams, quizzes and scroll position survive switching. */}
+              <div className="pane-scroll" hidden={askInTabs || showProblem}>
+                <LessonView
+                  lesson={lesson}
+                  completed={progress.completedLessons.includes(lesson.id)}
+                  solvedQuizzes={progress.solvedQuizzes[lesson.id] ?? []}
+                  firstProblemHref={lessonLinkFn(lesson.id, 1)}
+                  nextLesson={nextLesson && { title: nextLesson.title, href: lessonLinkFn(nextLesson.id) }}
+                  onToggleComplete={() => onToggleComplete(lesson.id, !progress.completedLessons.includes(lesson.id))}
+                  onQuizSolved={(i) => onQuizSolved(lesson.id, i)}
+                />
+              </div>
+              {lesson.exercises.map((ex, i) => (
+                <div key={i} className="pane-scroll" hidden={askInTabs || !showProblem || i !== active}>
+                  <ProblemView
+                    exercise={ex}
+                    number={i + 1}
+                    solved={solvedKeys.includes(exerciseKey(lesson.id, i, ex.functionName))}
+                  />
+                </div>
+              ))}
+            </section>
+            {showAsk && askPlace === 'bottom' && (
+              <>
+                <Splitter direction="rows" label="Resize lesson and Ask Claude" split={askBottom} />
+                {askDock('bottom')}
+              </>
             )}
-            <div className="status-bar">
-              <span>Python 3</span>
-              <span>Saved on this device</span>
-              <span className="status-cursor">
-                Ln {cursor.line}, Col {cursor.column}
-              </span>
-            </div>
-          </section>
-
-          <Splitter direction="rows" label="Resize code and test panels" split={rows} />
-
-          <section className="pane pane--tests" aria-label="Tests">
-            {exercise && (
-              <TestConsole
-                key={exKey}
-                exercise={exercise}
-                tab={consoleTab}
-                onTab={setConsoleTab}
-                phase={runningKey === exKey ? phase : 'idle'}
-                result={run?.result ?? null}
-                stale={stale}
-                onExplain={() => askClaude('What went wrong in my code?')}
-              />
-            )}
-          </section>
-        </div>
-
-        <Splitter direction="columns" label="Resize code and lesson panels" split={columns} />
-
-        <section className="pane pane--read" aria-label="Lesson and problems">
-          <nav className="pane-tabs" aria-label="Lesson and problems">
-            <a href={lessonLinkFn(lesson.id)} className="pane-tab" aria-current={!showAsk && !showProblem ? 'page' : undefined} onClick={() => setShowAsk(false)}>
-              <Icon name="book" /> Lesson
-            </a>
-            {lesson.exercises.map((ex, i) => (
-              <a
-                key={i}
-                href={lessonLinkFn(lesson.id, i + 1)}
-                className="pane-tab"
-                aria-current={!showAsk && showProblem && i === active ? 'page' : undefined}
-                onClick={() => setShowAsk(false)}
-                title={ex.title}
-              >
-                <Icon name={solvedKeys.includes(exerciseKey(lesson.id, i, ex.functionName)) ? 'check' : 'file'} />
-                Problem {i + 1}
-              </a>
-            ))}
-            <button type="button" className="pane-tab" aria-current={showAsk ? 'page' : undefined} onClick={() => setShowAsk(true)}>
-              <Icon name="chat" /> Ask Claude
-            </button>
-          </nav>
-          {showAsk && (
-            <AskView
-              inApp={ASK_IN_APP}
-              suggestions={
-                showProblem
-                  ? ['Give me a hint', 'Explain the problem more simply', 'What does my code do?']
-                  : ['Explain this lesson more simply', 'Give me an everyday example', 'Quiz me on this']
-              }
-              messages={chat.messages}
-              busy={chat.busy}
-              error={chat.error}
-              onAsk={askClaude}
-              onStop={chat.stop}
-              onClear={chat.clear}
-            />
-          )}
-          {/* These stay mounted so diagrams, quizzes and scroll position survive switching. */}
-          <div className="pane-scroll" hidden={showAsk || showProblem}>
-            <LessonView
-              lesson={lesson}
-              completed={progress.completedLessons.includes(lesson.id)}
-              solvedQuizzes={progress.solvedQuizzes[lesson.id] ?? []}
-              firstProblemHref={lessonLinkFn(lesson.id, 1)}
-              nextLesson={nextLesson && { title: nextLesson.title, href: lessonLinkFn(nextLesson.id) }}
-              onToggleComplete={() => onToggleComplete(lesson.id, !progress.completedLessons.includes(lesson.id))}
-              onQuizSolved={(i) => onQuizSolved(lesson.id, i)}
-            />
           </div>
-          {lesson.exercises.map((ex, i) => (
-            <div key={i} className="pane-scroll" hidden={showAsk || !showProblem || i !== active}>
-              <ProblemView
-                exercise={ex}
-                number={i + 1}
-                solved={solvedKeys.includes(exerciseKey(lesson.id, i, ex.functionName))}
-              />
-            </div>
-          ))}
-        </section>
+        </div>
+        {showAsk && askPlace === 'right' && (
+          <>
+            <Splitter direction="columns" label="Resize Ask Claude" split={askRight} />
+            {askDock('right')}
+          </>
+        )}
+        {drag && <DropPreview drag={drag} />}
       </main>
 
       <nav className="mobile-views" aria-label="Panels">

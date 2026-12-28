@@ -16,6 +16,8 @@ async function* readEvents(response: Response): AsyncGenerator<AskEvent> {
 /** A chat with Claude through the helper in `server/askClaude.ts`. */
 export function useAsk() {
   const [messages, setMessages] = useState<ChatMessage[]>([])
+  /** Kept here so moving the panel does not lose a half-typed question. */
+  const [draft, setDraft] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const active = useRef<AbortController | null>(null)
@@ -73,5 +75,5 @@ export function useAsk() {
     setError(null)
   }, [])
 
-  return { messages, busy, error, ask, stop, clear }
+  return { messages, draft, setDraft, busy, error, ask, stop, clear }
 }
